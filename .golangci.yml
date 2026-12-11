@@ -68,6 +68,8 @@ linters:
 
   exclusions:
     generated: lax
+    paths:
+      - "zz_.*\\.go$"
     presets:
       - comments
       - common-false-positives
