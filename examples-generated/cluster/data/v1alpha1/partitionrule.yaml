@@ -1,0 +1,15 @@
+apiVersion: data.newrelic.upbound.io/v1alpha1
+kind: PartitionRule
+metadata:
+  annotations:
+    meta.upbound.io/example-id: data/v1alpha1/partitionrule
+  labels:
+    testing.upbound.io/example-name: foo
+  name: foo
+spec:
+  forProvider:
+    description: description
+    enabled: true
+    nrql: logtype='node'
+    retentionPolicy: STANDARD
+    targetDataPartition: Log_name

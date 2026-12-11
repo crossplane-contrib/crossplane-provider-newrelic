@@ -1,0 +1,24 @@
+apiVersion: synthetics.newrelic.m.upbound.io/v1alpha1
+kind: CertCheckMonitor
+metadata:
+  annotations:
+    meta.upbound.io/example-id: synthetics/v1alpha1/certcheckmonitor
+  labels:
+    testing.upbound.io/example-name: foo
+  name: foo
+  namespace: upbound-system
+spec:
+  forProvider:
+    certificateExpiration: "10"
+    domain: www.example.com
+    locationsPublic:
+    - AP_SOUTH_1
+    name: Sample Cert Check Monitor
+    period: EVERY_6_HOURS
+    runtimeType: NODE_API
+    runtimeTypeVersion: 22.20.0
+    status: ENABLED
+    tag:
+    - key: some_key
+      values:
+      - some_value

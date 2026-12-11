@@ -1,0 +1,26 @@
+apiVersion: synthetics.newrelic.m.upbound.io/v1alpha1
+kind: ScriptMonitor
+metadata:
+  annotations:
+    meta.upbound.io/example-id: synthetics/v1alpha1/scriptmonitor
+  labels:
+    testing.upbound.io/example-name: monitor
+  name: monitor
+  namespace: upbound-system
+spec:
+  forProvider:
+    locationsPublic:
+    - AP_SOUTH_1
+    - AP_EAST_1
+    name: script_monitor
+    period: EVERY_6_HOURS
+    runtimeType: NODE_API
+    runtimeTypeVersion: 22.20.0
+    script: console.log('it works!')
+    scriptLanguage: JAVASCRIPT
+    status: ENABLED
+    tag:
+    - key: some_key
+      values:
+      - some_value
+    type: SCRIPT_API

@@ -1,0 +1,16 @@
+apiVersion: key.newrelic.m.upbound.io/v1alpha1
+kind: Transaction
+metadata:
+  annotations:
+    meta.upbound.io/example-id: key/v1alpha1/transaction
+  labels:
+    testing.upbound.io/example-name: foo
+  name: foo
+  namespace: upbound-system
+spec:
+  forProvider:
+    apdexIndex: 0.5
+    applicationGuid: MzgfNjUyNnxBUE19QVBQTElDQVHJT068NTUfNDT4MjUy
+    browserApdexTarget: 0.5
+    metricName: WebTransaction/Function/__main__:foo_bar
+    name: Sample Key Transaction

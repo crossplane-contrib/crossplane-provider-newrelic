@@ -1,0 +1,13 @@
+apiVersion: cardinality.newrelic.m.upbound.io/v1alpha1
+kind: Management
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cardinality/v1alpha1/management
+  labels:
+    testing.upbound.io/example-name: account_default
+  name: account-default
+  namespace: upbound-system
+spec:
+  forProvider:
+    cardinalityLimit: 150000
+    mode: DEFAULT

@@ -1,0 +1,16 @@
+apiVersion: events.newrelic.m.upbound.io/v1alpha1
+kind: ToMetricsRule
+metadata:
+  annotations:
+    meta.upbound.io/example-id: events/v1alpha1/tometricsrule
+  labels:
+    testing.upbound.io/example-name: foo
+  name: foo
+  namespace: upbound-system
+spec:
+  forProvider:
+    accountId: 12345
+    description: Example description
+    name: Example events to metrics rule
+    nrql: SELECT uniqueCount(account_id) AS ``Transaction.account_id`` FROM Transaction
+      FACET appName, name

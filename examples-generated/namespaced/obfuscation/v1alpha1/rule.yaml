@@ -1,0 +1,39 @@
+apiVersion: obfuscation.newrelic.m.upbound.io/v1alpha1
+kind: Rule
+metadata:
+  annotations:
+    meta.upbound.io/example-id: obfuscation/v1alpha1/rule
+  labels:
+    testing.upbound.io/example-name: foo
+  name: foo
+  namespace: upbound-system
+spec:
+  forProvider:
+    action:
+    - attribute:
+      - message
+      expressionIdSelector:
+        matchLabels:
+          testing.upbound.io/example-name: bar
+      method: MASK
+    description: description of the rule
+    enabled: true
+    filter: hostStatus=running
+    name: ruleName
+
+---
+
+apiVersion: obfuscation.newrelic.m.upbound.io/v1alpha1
+kind: Expression
+metadata:
+  annotations:
+    meta.upbound.io/example-id: obfuscation/v1alpha1/rule
+  labels:
+    testing.upbound.io/example-name: bar
+  name: bar
+  namespace: upbound-system
+spec:
+  forProvider:
+    description: description of the expression
+    name: expressionName
+    regex: (^http)

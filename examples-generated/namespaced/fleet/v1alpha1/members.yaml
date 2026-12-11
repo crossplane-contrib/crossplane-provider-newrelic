@@ -1,0 +1,36 @@
+apiVersion: fleet.newrelic.m.upbound.io/v1alpha1
+kind: Members
+metadata:
+  annotations:
+    meta.upbound.io/example-id: fleet/v1alpha1/members
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+  namespace: upbound-system
+spec:
+  forProvider:
+    fleetIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example
+    ring:
+    - entityIds:
+      - MXxOR0VQfEhPU1R8MTIzNDU2Nzg
+      - MXxOR0VQfEhPU1R8ODc2NTQzMjE
+      name: default
+
+---
+
+apiVersion: fleet.newrelic.m.upbound.io/v1alpha1
+kind: Fleet
+metadata:
+  annotations:
+    meta.upbound.io/example-id: fleet/v1alpha1/members
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+  namespace: upbound-system
+spec:
+  forProvider:
+    managedEntityType: HOST
+    name: my-fleet
+    operatingSystem: LINUX

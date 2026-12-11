@@ -7,4 +7,25 @@ Copyright 2026 Upbound Inc.
 package v1alpha1
 
 // Hub marks this type as a conversion hub.
+func (tr *BrokenLinksMonitor) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *CertCheckMonitor) Hub() {}
+
+// Hub marks this type as a conversion hub.
 func (tr *Monitor) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *MultilocationAlertCondition) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *PrivateLocation) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *ScriptMonitor) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *SecureCredential) Hub() {}
+
+// Hub marks this type as a conversion hub.
+func (tr *StepMonitor) Hub() {}

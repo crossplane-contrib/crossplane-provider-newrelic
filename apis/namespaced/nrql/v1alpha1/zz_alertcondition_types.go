@@ -55,8 +55,8 @@ type AlertConditionInitParameters struct {
 	// Whether or not to enable the alert condition.
 	Enabled *bool `json:"enabled,omitempty" tf:"enabled,omitempty"`
 
-	// How long we wait until the signal starts evaluating. The maximum delay is 7200 seconds (120 minutes).
-	// How long we wait until the signal starts evaluating. The maximum delay is 7200 seconds (120 minutes)
+	// How long we wait until the signal starts evaluating. The maximum delay is 7200 seconds (120 minutes). To turn off the delay, set it to 0 or leave it out.
+	// How long we wait until the signal starts evaluating. The maximum delay is 7200 seconds (120 minutes). To turn off the delay, set it to 0 or leave it out.
 	EvaluationDelay *float64 `json:"evaluationDelay,omitempty" tf:"evaluation_delay,omitempty"`
 
 	// The amount of time (in seconds) to wait before considering the signal expired. The value must be at least 30 seconds, and no more than 172800 seconds (48 hours).
@@ -185,8 +185,8 @@ type AlertConditionObservation struct {
 	// The unique entity identifier of the NRQL Condition in New Relic.
 	EntityGUID *string `json:"entityGuid,omitempty" tf:"entity_guid,omitempty"`
 
-	// How long we wait until the signal starts evaluating. The maximum delay is 7200 seconds (120 minutes).
-	// How long we wait until the signal starts evaluating. The maximum delay is 7200 seconds (120 minutes)
+	// How long we wait until the signal starts evaluating. The maximum delay is 7200 seconds (120 minutes). To turn off the delay, set it to 0 or leave it out.
+	// How long we wait until the signal starts evaluating. The maximum delay is 7200 seconds (120 minutes). To turn off the delay, set it to 0 or leave it out.
 	EvaluationDelay *float64 `json:"evaluationDelay,omitempty" tf:"evaluation_delay,omitempty"`
 
 	// The amount of time (in seconds) to wait before considering the signal expired. The value must be at least 30 seconds, and no more than 172800 seconds (48 hours).
@@ -320,8 +320,8 @@ type AlertConditionParameters struct {
 	// +kubebuilder:validation:Optional
 	Enabled *bool `json:"enabled,omitempty" tf:"enabled,omitempty"`
 
-	// How long we wait until the signal starts evaluating. The maximum delay is 7200 seconds (120 minutes).
-	// How long we wait until the signal starts evaluating. The maximum delay is 7200 seconds (120 minutes)
+	// How long we wait until the signal starts evaluating. The maximum delay is 7200 seconds (120 minutes). To turn off the delay, set it to 0 or leave it out.
+	// How long we wait until the signal starts evaluating. The maximum delay is 7200 seconds (120 minutes). To turn off the delay, set it to 0 or leave it out.
 	// +kubebuilder:validation:Optional
 	EvaluationDelay *float64 `json:"evaluationDelay,omitempty" tf:"evaluation_delay,omitempty"`
 

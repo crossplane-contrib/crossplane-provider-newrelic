@@ -1,0 +1,15 @@
+apiVersion: cloud.newrelic.m.upbound.io/v1alpha1
+kind: AwsGovcloudLinkAccount
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cloud/v1alpha1/awsgovcloudlinkaccount
+  labels:
+    testing.upbound.io/example-name: foo
+  name: foo
+  namespace: upbound-system
+spec:
+  forProvider:
+    accountId: 1234567
+    arn: arn:aws:service:region:account-id:resource-id
+    metricCollectionMode: PUSH
+    name: My New Relic - AWS GovCloud Linked Account

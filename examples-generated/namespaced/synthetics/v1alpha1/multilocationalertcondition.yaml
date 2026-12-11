@@ -1,0 +1,60 @@
+apiVersion: synthetics.newrelic.m.upbound.io/v1alpha1
+kind: MultilocationAlertCondition
+metadata:
+  annotations:
+    meta.upbound.io/example-id: synthetics/v1alpha1/multilocationalertcondition
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+  namespace: upbound-system
+spec:
+  forProvider:
+    critical:
+    - threshold: 2
+    enabled: true
+    entities:
+    - ${newrelic_synthetics_monitor.monitor.id}
+    name: Example condition
+    policyIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: policy
+    runbookUrl: https://example.com
+    violationTimeLimitSeconds: 3600
+    warning:
+    - threshold: 1
+
+---
+
+apiVersion: alert.newrelic.m.upbound.io/v1alpha1
+kind: Policy
+metadata:
+  annotations:
+    meta.upbound.io/example-id: synthetics/v1alpha1/multilocationalertcondition
+  labels:
+    testing.upbound.io/example-name: policy
+  name: policy
+  namespace: upbound-system
+spec:
+  forProvider:
+    name: my-policy
+
+---
+
+apiVersion: synthetics.newrelic.m.upbound.io/v1alpha1
+kind: Monitor
+metadata:
+  annotations:
+    meta.upbound.io/example-id: synthetics/v1alpha1/multilocationalertcondition
+  labels:
+    testing.upbound.io/example-name: monitor
+  name: monitor
+  namespace: upbound-system
+spec:
+  forProvider:
+    locationsPublic:
+    - US_WEST_1
+    name: my-monitor
+    period: EVERY_10_MINUTES
+    status: DISABLED
+    type: SIMPLE
+    uri: https://www.one.newrelic.com

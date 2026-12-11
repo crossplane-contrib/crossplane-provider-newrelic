@@ -1,0 +1,19 @@
+apiVersion: entity.newrelic.upbound.io/v1alpha1
+kind: Tags
+metadata:
+  annotations:
+    meta.upbound.io/example-id: entity/v1alpha1/tags
+  labels:
+    testing.upbound.io/example-name: foo
+  name: foo
+spec:
+  forProvider:
+    guid: ${data.newrelic_entity.foo.guid}
+    tag:
+    - key: my-key
+      values:
+      - my-value
+      - my-other-value
+    - key: my-key-2
+      values:
+      - my-value-2

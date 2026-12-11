@@ -1,0 +1,14 @@
+apiVersion: cloud.newrelic.upbound.io/v1alpha1
+kind: AwsEuSovereignLinkAccount
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cloud/v1alpha1/awseusovereignlinkaccount
+  labels:
+    testing.upbound.io/example-name: foo
+  name: foo
+spec:
+  forProvider:
+    accountId: 1234567
+    arn: arn:aws-eusc:iam::123456789012:role/NewRelicInfrastructure-Integrations
+    metricCollectionMode: PUSH
+    name: My New Relic - AWS EU Sovereign Linked Account

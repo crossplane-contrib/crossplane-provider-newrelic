@@ -1,0 +1,22 @@
+apiVersion: fleet.newrelic.m.upbound.io/v1alpha1
+kind: Configuration
+metadata:
+  annotations:
+    meta.upbound.io/example-id: fleet/v1alpha1/configuration
+  labels:
+    testing.upbound.io/example-name: infra
+  name: infra
+  namespace: upbound-system
+spec:
+  forProvider:
+    agentType: NRInfra
+    configurationContent: |
+      log:
+        level: info
+        file: /var/log/newrelic-infra/newrelic-infra.log
+      metrics:
+        enabled: true
+        system_sample_rate: 15
+    managedEntityType: HOST
+    name: Production Infrastructure Config
+    operatingSystem: LINUX

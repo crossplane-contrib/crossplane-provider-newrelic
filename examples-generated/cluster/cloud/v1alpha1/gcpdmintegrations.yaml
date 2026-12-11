@@ -1,0 +1,105 @@
+apiVersion: cloud.newrelic.upbound.io/v1alpha1
+kind: GCPDmIntegrations
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cloud/v1alpha1/gcpdmintegrations
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    accountId: ${var.newrelic_account_id}
+    aiPlatform:
+    - metricsPollingInterval: 300
+    alloyDb:
+    - metricsPollingInterval: 60
+    apiGateway:
+    - metricsPollingInterval: 300
+    appEngine:
+    - metricsPollingInterval: 300
+    bigQuery:
+    - metricsPollingInterval: 60
+    bigTable:
+    - metricsPollingInterval: 300
+    composer:
+    - metricsPollingInterval: 300
+    dataFlow:
+    - metricsPollingInterval: 60
+    dataProc:
+    - metricsPollingInterval: 60
+    dataStore:
+    - metricsPollingInterval: 300
+    edgeContainer:
+    - metricsPollingInterval: 300
+    firebaseAppHosting:
+    - metricsPollingInterval: 300
+    firebaseAuth:
+    - metricsPollingInterval: 300
+    firebaseDatabase:
+    - metricsPollingInterval: 300
+    firebaseHosting:
+    - metricsPollingInterval: 300
+    firebaseStorage:
+    - metricsPollingInterval: 300
+    firebaseVertexAi:
+    - metricsPollingInterval: 300
+    firestore:
+    - metricsPollingInterval: 300
+    functions:
+    - metricsPollingInterval: 300
+    geminiEnterprise:
+    - metricsPollingInterval: 300
+    interconnect:
+    - metricsPollingInterval: 300
+    istio:
+    - metricsPollingInterval: 300
+    kubernetes:
+    - metricsPollingInterval: 60
+    linkedAccountIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example
+    loadBalancing:
+    - metricsPollingInterval: 60
+    managedKafka:
+    - metricsPollingInterval: 60
+    memCache:
+    - metricsPollingInterval: 300
+    memoryStore:
+    - metricsPollingInterval: 300
+    pubSub:
+    - metricsPollingInterval: 60
+    redis:
+    - metricsPollingInterval: 300
+    router:
+    - metricsPollingInterval: 300
+    run:
+    - metricsPollingInterval: 300
+    spanner:
+    - metricsPollingInterval: 60
+    sql:
+    - metricsPollingInterval: 300
+    storage:
+    - metricsPollingInterval: 300
+    virtualMachines:
+    - metricsPollingInterval: 300
+    vpcAccess:
+    - metricsPollingInterval: 300
+
+---
+
+apiVersion: cloud.newrelic.upbound.io/v1alpha1
+kind: GCPLinkAccount
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cloud/v1alpha1/gcpdmintegrations
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    accountId: ${var.newrelic_account_id}
+    audience: //iam.googleapis.com/projects/PROJECT_NUMBER/locations/global/workloadIdentityPools/POOL_ID/providers/PROVIDER_ID
+    name: my-gcp-project
+    projectId: my-gcp-project-id
+    serviceAccountEmail: newrelic-integration@my-gcp-project-id.iam.gserviceaccount.com
+    useWorkloadIdentityFederation: true

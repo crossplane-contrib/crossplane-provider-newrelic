@@ -189,8 +189,8 @@ spec:
                     type: boolean
                   evaluationDelay:
                     description: |-
-                      How long we wait until the signal starts evaluating. The maximum delay is 7200 seconds (120 minutes).
-                      How long we wait until the signal starts evaluating. The maximum delay is 7200 seconds (120 minutes)
+                      How long we wait until the signal starts evaluating. The maximum delay is 7200 seconds (120 minutes). To turn off the delay, set it to 0 or leave it out.
+                      How long we wait until the signal starts evaluating. The maximum delay is 7200 seconds (120 minutes). To turn off the delay, set it to 0 or leave it out.
                     type: number
                   expirationDuration:
                     description: |-
@@ -594,8 +594,8 @@ spec:
                     type: boolean
                   evaluationDelay:
                     description: |-
-                      How long we wait until the signal starts evaluating. The maximum delay is 7200 seconds (120 minutes).
-                      How long we wait until the signal starts evaluating. The maximum delay is 7200 seconds (120 minutes)
+                      How long we wait until the signal starts evaluating. The maximum delay is 7200 seconds (120 minutes). To turn off the delay, set it to 0 or leave it out.
+                      How long we wait until the signal starts evaluating. The maximum delay is 7200 seconds (120 minutes). To turn off the delay, set it to 0 or leave it out.
                     type: number
                   expirationDuration:
                     description: |-
@@ -1091,8 +1091,8 @@ spec:
                     type: string
                   evaluationDelay:
                     description: |-
-                      How long we wait until the signal starts evaluating. The maximum delay is 7200 seconds (120 minutes).
-                      How long we wait until the signal starts evaluating. The maximum delay is 7200 seconds (120 minutes)
+                      How long we wait until the signal starts evaluating. The maximum delay is 7200 seconds (120 minutes). To turn off the delay, set it to 0 or leave it out.
+                      How long we wait until the signal starts evaluating. The maximum delay is 7200 seconds (120 minutes). To turn off the delay, set it to 0 or leave it out.
                     type: number
                   expirationDuration:
                     description: |-

@@ -1,0 +1,34 @@
+apiVersion: synthetics.newrelic.upbound.io/v1alpha1
+kind: StepMonitor
+metadata:
+  annotations:
+    meta.upbound.io/example-id: synthetics/v1alpha1/stepmonitor
+  labels:
+    testing.upbound.io/example-name: foo
+  name: foo
+spec:
+  forProvider:
+    browsers:
+    - CHROME
+    devices:
+    - DESKTOP
+    - MOBILE_PORTRAIT
+    - TABLET_LANDSCAPE
+    enableScreenshotOnFailureAndScript: true
+    locationsPublic:
+    - US_EAST_1
+    - US_EAST_2
+    name: Sample Step Monitor
+    period: EVERY_6_HOURS
+    runtimeType: CHROME_BROWSER
+    runtimeTypeVersion: LATEST
+    status: ENABLED
+    steps:
+    - ordinal: 0
+      type: NAVIGATE
+      values:
+      - https://www.newrelic.com
+    tag:
+    - key: some_key
+      values:
+      - some_value

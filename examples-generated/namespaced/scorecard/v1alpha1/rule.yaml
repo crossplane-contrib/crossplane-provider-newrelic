@@ -1,0 +1,25 @@
+apiVersion: scorecard.newrelic.m.upbound.io/v1alpha1
+kind: Rule
+metadata:
+  annotations:
+    meta.upbound.io/example-id: scorecard/v1alpha1/rule
+  labels:
+    testing.upbound.io/example-name: alert_coverage
+  name: alert-coverage
+  namespace: upbound-system
+spec:
+  forProvider:
+    description: All APM services must have alerts configured
+    enabled: true
+    name: APM alert coverage
+    nrqlEngine:
+    - accounts:
+      - ${var.account_id}
+      query: SELECT if(latest(alertSeverity) != 'NOT_CONFIGURED', 1, 0) AS 'score'
+        FROM Entity WHERE type = 'APM-APPLICATION' FACET id LIMIT MAX SINCE 1 day
+        ago
+    runInterval: 1440
+    tags:
+    - key: team
+      values:
+      - platform

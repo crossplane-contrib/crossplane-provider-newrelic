@@ -1,0 +1,181 @@
+apiVersion: cloud.newrelic.upbound.io/v1alpha1
+kind: AzureIntegrations
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cloud/v1alpha1/azureintegrations
+  labels:
+    testing.upbound.io/example-name: foo
+  name: foo
+spec:
+  forProvider:
+    accountId: The New Relic account ID
+    apiManagement:
+    - metricsPollingInterval: 300
+      resourceGroups:
+      - resource_groups
+    appGateway:
+    - metricsPollingInterval: 300
+      resourceGroups:
+      - resource_groups
+    appService:
+    - metricsPollingInterval: 300
+      resourceGroups:
+      - resource_groups
+    containers:
+    - metricsPollingInterval: 300
+      resourceGroups:
+      - resource_groups
+    cosmosDb:
+    - metricsPollingInterval: 300
+      resourceGroups:
+      - resource_groups
+    costManagement:
+    - metricsPollingInterval: 3600
+      tagKeys:
+      - tag_keys
+    dataFactory:
+    - metricsPollingInterval: 300
+      resourceGroups:
+      - resource_groups
+    eventHub:
+    - metricsPollingInterval: 300
+      resourceGroups:
+      - resource_groups
+    expressRoute:
+    - metricsPollingInterval: 300
+      resourceGroups:
+      - resource_groups
+    firewalls:
+    - metricsPollingInterval: 300
+      resourceGroups:
+      - resource_groups
+    frontDoor:
+    - metricsPollingInterval: 300
+      resourceGroups:
+      - resource_groups
+    functions:
+    - metricsPollingInterval: 300
+      resourceGroups:
+      - resource_groups
+    keyVault:
+    - metricsPollingInterval: 300
+      resourceGroups:
+      - resource_groups
+    linkedAccountIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: foo
+    loadBalancer:
+    - metricsPollingInterval: 300
+      resourceGroups:
+      - resource_groups
+    logicApps:
+    - metricsPollingInterval: 300
+      resourceGroups:
+      - resource_groups
+    machineLearning:
+    - metricsPollingInterval: 300
+      resourceGroups:
+      - resource_groups
+    mariaDb:
+    - metricsPollingInterval: 3600
+      resourceGroups:
+      - resource_groups
+    monitor:
+    - enabled: true
+      excludeTags:
+      - env:staging
+      - env:testing
+      includeTags:
+      - env:production
+      metricsPollingInterval: 60
+      resourceGroups:
+      - resource_groups
+      resourceTypes:
+      - microsoft.datashare/accounts
+    mysql:
+    - metricsPollingInterval: 3600
+      resourceGroups:
+      - resource_groups
+    mysqlFlexible:
+    - metricsPollingInterval: 3600
+      resourceGroups:
+      - resource_groups
+    postgresql:
+    - metricsPollingInterval: 3600
+      resourceGroups:
+      - resource_groups
+    postgresqlFlexible:
+    - metricsPollingInterval: 3600
+      resourceGroups:
+      - resource_groups
+    powerBiDedicated:
+    - metricsPollingInterval: 300
+      resourceGroups:
+      - resource_groups
+    redisCache:
+    - metricsPollingInterval: 300
+      resourceGroups:
+      - resource_groups
+    serviceBus:
+    - metricsPollingInterval: 300
+      resourceGroups:
+      - resource_groups
+    sql:
+    - metricsPollingInterval: 300
+      resourceGroups:
+      - resource_groups
+    sqlManaged:
+    - metricsPollingInterval: 300
+      resourceGroups:
+      - resource_groups
+    storage:
+    - metricsPollingInterval: 1800
+      resourceGroups:
+      - resource_groups
+    virtualMachine:
+    - metricsPollingInterval: 300
+      resourceGroups:
+      - resource_groups
+    virtualNetworks:
+    - metricsPollingInterval: 300
+      resourceGroups:
+      - resource_groups
+    vms:
+    - metricsPollingInterval: 300
+      resourceGroups:
+      - resource_groups
+    vpnGateway:
+    - metricsPollingInterval: 300
+      resourceGroups:
+      - resource_groups
+
+---
+
+apiVersion: cloud.newrelic.upbound.io/v1alpha1
+kind: AzureLinkAccount
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cloud/v1alpha1/azureintegrations
+  labels:
+    testing.upbound.io/example-name: foo
+  name: foo
+spec:
+  forProvider:
+    accountId: The New Relic account ID where you want to link the Azure account
+    applicationIdSecretRef:
+      key: example-key
+      name: example-secret
+      namespace: upbound-system
+    clientSecretSecretRef:
+      key: example-key
+      name: example-secret
+      namespace: upbound-system
+    name: Name of the linked account
+    subscriptionIdSecretRef:
+      key: example-key
+      name: example-secret
+      namespace: upbound-system
+    tenantIdSecretRef:
+      key: example-key
+      name: example-secret
+      namespace: upbound-system

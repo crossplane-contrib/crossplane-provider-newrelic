@@ -10,6 +10,9 @@ package v1alpha1
 func (tr *Channel) Hub() {}
 
 // Hub marks this type as a conversion hub.
+func (tr *CompoundCondition) Hub() {}
+
+// Hub marks this type as a conversion hub.
 func (tr *Destination) Hub() {}
 
 // Hub marks this type as a conversion hub.

@@ -1,0 +1,16 @@
+apiVersion: group.newrelic.m.upbound.io/v1alpha1
+kind: Group
+metadata:
+  annotations:
+    meta.upbound.io/example-id: group/v1alpha1/group
+  labels:
+    testing.upbound.io/example-name: foo
+  name: foo
+  namespace: upbound-system
+spec:
+  forProvider:
+    authenticationDomainId: ${data.newrelic_authentication_domain.foo.id}
+    name: Test Group
+    userIdsRefs:
+    - name: example
+    - name: example

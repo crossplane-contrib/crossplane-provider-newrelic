@@ -1,0 +1,19 @@
+apiVersion: workload.newrelic.m.upbound.io/v1alpha1
+kind: Workload
+metadata:
+  annotations:
+    meta.upbound.io/example-id: workload/v1alpha1/workload
+  labels:
+    testing.upbound.io/example-name: foo
+  name: foo
+  namespace: upbound-system
+spec:
+  forProvider:
+    accountId: 12345678
+    entityGuids:
+    - MjUyMDUyOHxBUE18QVBQTElDQVRJT058MjE1MDM3Nzk1
+    entitySearchQuery:
+    - query: name like '%Example application%'
+    name: Example workload
+    scopeAccountIds:
+    - 12345678
