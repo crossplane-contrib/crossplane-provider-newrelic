@@ -10,29 +10,79 @@ package cluster
 import (
 	"k8s.io/apimachinery/pkg/runtime"
 
-	v1alpha1 "github.com/crossplane-contrib/crossplane-provider-newrelic/apis/cluster/alert/v1alpha1"
+	v1alpha1 "github.com/crossplane-contrib/crossplane-provider-newrelic/apis/cluster/account/v1alpha1"
+	v1alpha1alert "github.com/crossplane-contrib/crossplane-provider-newrelic/apis/cluster/alert/v1alpha1"
+	v1alpha1api "github.com/crossplane-contrib/crossplane-provider-newrelic/apis/cluster/api/v1alpha1"
+	v1alpha1application "github.com/crossplane-contrib/crossplane-provider-newrelic/apis/cluster/application/v1alpha1"
+	v1alpha1aws "github.com/crossplane-contrib/crossplane-provider-newrelic/apis/cluster/aws/v1alpha1"
+	v1alpha1browser "github.com/crossplane-contrib/crossplane-provider-newrelic/apis/cluster/browser/v1alpha1"
+	v1alpha1cardinality "github.com/crossplane-contrib/crossplane-provider-newrelic/apis/cluster/cardinality/v1alpha1"
+	v1alpha1cloud "github.com/crossplane-contrib/crossplane-provider-newrelic/apis/cluster/cloud/v1alpha1"
 	v1alpha1dashboard "github.com/crossplane-contrib/crossplane-provider-newrelic/apis/cluster/dashboard/v1alpha1"
+	v1alpha1data "github.com/crossplane-contrib/crossplane-provider-newrelic/apis/cluster/data/v1alpha1"
+	v1alpha1entity "github.com/crossplane-contrib/crossplane-provider-newrelic/apis/cluster/entity/v1alpha1"
+	v1alpha1events "github.com/crossplane-contrib/crossplane-provider-newrelic/apis/cluster/events/v1alpha1"
+	v1alpha1federated "github.com/crossplane-contrib/crossplane-provider-newrelic/apis/cluster/federated/v1alpha1"
+	v1alpha1fleet "github.com/crossplane-contrib/crossplane-provider-newrelic/apis/cluster/fleet/v1alpha1"
+	v1alpha1group "github.com/crossplane-contrib/crossplane-provider-newrelic/apis/cluster/group/v1alpha1"
+	v1alpha1key "github.com/crossplane-contrib/crossplane-provider-newrelic/apis/cluster/key/v1alpha1"
 	v1alpha1log "github.com/crossplane-contrib/crossplane-provider-newrelic/apis/cluster/log/v1alpha1"
+	v1alpha1maintenance "github.com/crossplane-contrib/crossplane-provider-newrelic/apis/cluster/maintenance/v1alpha1"
+	v1alpha1metric "github.com/crossplane-contrib/crossplane-provider-newrelic/apis/cluster/metric/v1alpha1"
+	v1alpha1monitor "github.com/crossplane-contrib/crossplane-provider-newrelic/apis/cluster/monitor/v1alpha1"
+	v1alpha1notebook "github.com/crossplane-contrib/crossplane-provider-newrelic/apis/cluster/notebook/v1alpha1"
 	v1alpha1nrql "github.com/crossplane-contrib/crossplane-provider-newrelic/apis/cluster/nrql/v1alpha1"
+	v1alpha1obfuscation "github.com/crossplane-contrib/crossplane-provider-newrelic/apis/cluster/obfuscation/v1alpha1"
+	v1alpha1pathpoint "github.com/crossplane-contrib/crossplane-provider-newrelic/apis/cluster/pathpoint/v1alpha1"
 	v1alpha1pipeline "github.com/crossplane-contrib/crossplane-provider-newrelic/apis/cluster/pipeline/v1alpha1"
+	v1alpha1scorecard "github.com/crossplane-contrib/crossplane-provider-newrelic/apis/cluster/scorecard/v1alpha1"
+	v1alpha1service "github.com/crossplane-contrib/crossplane-provider-newrelic/apis/cluster/service/v1alpha1"
 	v1alpha1synthetics "github.com/crossplane-contrib/crossplane-provider-newrelic/apis/cluster/synthetics/v1alpha1"
+	v1alpha1team "github.com/crossplane-contrib/crossplane-provider-newrelic/apis/cluster/team/v1alpha1"
+	v1alpha1user "github.com/crossplane-contrib/crossplane-provider-newrelic/apis/cluster/user/v1alpha1"
 	v1alpha1cluster "github.com/crossplane-contrib/crossplane-provider-newrelic/apis/cluster/v1alpha1"
 	v1beta1 "github.com/crossplane-contrib/crossplane-provider-newrelic/apis/cluster/v1beta1"
 	v1alpha1workflow "github.com/crossplane-contrib/crossplane-provider-newrelic/apis/cluster/workflow/v1alpha1"
+	v1alpha1workload "github.com/crossplane-contrib/crossplane-provider-newrelic/apis/cluster/workload/v1alpha1"
 )
 
 func init() {
 	// Register the types with the Scheme so the components can map objects to GroupVersionKinds and back
 	AddToSchemes = append(AddToSchemes,
 		v1alpha1.SchemeBuilder.AddToScheme,
+		v1alpha1alert.SchemeBuilder.AddToScheme,
+		v1alpha1api.SchemeBuilder.AddToScheme,
+		v1alpha1application.SchemeBuilder.AddToScheme,
+		v1alpha1aws.SchemeBuilder.AddToScheme,
+		v1alpha1browser.SchemeBuilder.AddToScheme,
+		v1alpha1cardinality.SchemeBuilder.AddToScheme,
+		v1alpha1cloud.SchemeBuilder.AddToScheme,
 		v1alpha1dashboard.SchemeBuilder.AddToScheme,
+		v1alpha1data.SchemeBuilder.AddToScheme,
+		v1alpha1entity.SchemeBuilder.AddToScheme,
+		v1alpha1events.SchemeBuilder.AddToScheme,
+		v1alpha1federated.SchemeBuilder.AddToScheme,
+		v1alpha1fleet.SchemeBuilder.AddToScheme,
+		v1alpha1group.SchemeBuilder.AddToScheme,
+		v1alpha1key.SchemeBuilder.AddToScheme,
 		v1alpha1log.SchemeBuilder.AddToScheme,
+		v1alpha1maintenance.SchemeBuilder.AddToScheme,
+		v1alpha1metric.SchemeBuilder.AddToScheme,
+		v1alpha1monitor.SchemeBuilder.AddToScheme,
+		v1alpha1notebook.SchemeBuilder.AddToScheme,
 		v1alpha1nrql.SchemeBuilder.AddToScheme,
+		v1alpha1obfuscation.SchemeBuilder.AddToScheme,
+		v1alpha1pathpoint.SchemeBuilder.AddToScheme,
 		v1alpha1pipeline.SchemeBuilder.AddToScheme,
+		v1alpha1scorecard.SchemeBuilder.AddToScheme,
+		v1alpha1service.SchemeBuilder.AddToScheme,
 		v1alpha1synthetics.SchemeBuilder.AddToScheme,
+		v1alpha1team.SchemeBuilder.AddToScheme,
+		v1alpha1user.SchemeBuilder.AddToScheme,
 		v1alpha1cluster.SchemeBuilder.AddToScheme,
 		v1beta1.SchemeBuilder.AddToScheme,
 		v1alpha1workflow.SchemeBuilder.AddToScheme,
+		v1alpha1workload.SchemeBuilder.AddToScheme,
 	)
 }
 

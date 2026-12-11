@@ -1,0 +1,73 @@
+apiVersion: federated.newrelic.upbound.io/v1alpha1
+kind: LogsSetup
+metadata:
+  annotations:
+    meta.upbound.io/example-id: federated/v1alpha1/logssetup
+  labels:
+    testing.upbound.io/example-name: foo
+  name: foo
+spec:
+  forProvider:
+    defaultPartition:
+    - dataRetentionPolicy:
+      - duration: 30
+        unit: DAYS
+      storage:
+      - dataLocationUri: s3://my-app-fed-logs/my_app_default_partition
+        table: my_app_default_partition
+    description: Federated logs setup for my-app
+    forwarder:
+    - pipelineControl:
+      - fleetIdSelector:
+          matchLabels:
+            testing.upbound.io/example-name: example
+      type: PIPELINE_CONTROL
+    name: my-app-logs
+    storage:
+    - cloudProviderConfiguration:
+      - provider: AWS
+        region: us-east-1
+      dataIngestConnectionIdSelector:
+        matchLabels:
+          testing.upbound.io/example-name: ingest
+      dataLocationBucket: my-app-fed-logs
+      database: my_app_fed_logs_db
+      queryConnectionIdSelector:
+        matchLabels:
+          testing.upbound.io/example-name: query
+
+---
+
+apiVersion: aws.newrelic.upbound.io/v1alpha1
+kind: Connection
+metadata:
+  annotations:
+    meta.upbound.io/example-id: federated/v1alpha1/logssetup
+  labels:
+    testing.upbound.io/example-name: ingest
+  name: ingest
+spec:
+  forProvider:
+    name: fed-logs-ingest
+    region: us-east-1
+    role_arn: arn:aws:iam::123456789012:role/newrelic-fed-logs-ingest
+    scopeId: YOUR_ORG_ID_HERE
+    scopeType: ORGANIZATION
+
+---
+
+apiVersion: aws.newrelic.upbound.io/v1alpha1
+kind: Connection
+metadata:
+  annotations:
+    meta.upbound.io/example-id: federated/v1alpha1/logssetup
+  labels:
+    testing.upbound.io/example-name: query
+  name: query
+spec:
+  forProvider:
+    name: fed-logs-query
+    region: us-east-1
+    role_arn: arn:aws:iam::123456789012:role/newrelic-fed-logs-query
+    scopeId: YOUR_ORG_ID_HERE
+    scopeType: ORGANIZATION

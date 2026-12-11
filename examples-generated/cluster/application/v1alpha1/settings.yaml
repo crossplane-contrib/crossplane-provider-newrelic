@@ -1,0 +1,31 @@
+apiVersion: application.newrelic.upbound.io/v1alpha1
+kind: Settings
+metadata:
+  annotations:
+    meta.upbound.io/example-id: application/v1alpha1/settings
+  labels:
+    testing.upbound.io/example-name: app
+  name: app
+spec:
+  forProvider:
+    appApdexThreshold: "0.7"
+    enableSlowSql: true
+    enableThreadProfiler: true
+    errorCollector:
+    - expectedErrorClasses: []
+      expectedErrorCodes: []
+      ignoredErrorClasses: []
+      ignoredErrorCodes: []
+    guid: Mxxxxxxxxxxxxxxxxxxxxx
+    name: Sample New Relic APM Application
+    tracerType: NONE
+    transactionTracer:
+    - explainQueryPlans:
+      - queryPlanThresholdType: VALUE
+        queryPlanThresholdValue: "0.5"
+      sql:
+      - recordSql: RAW
+      stackTraceThresholdValue: "0.5"
+      transactionThresholdType: VALUE
+      transactionThresholdValue: "0.5"
+    useServerSideConfig: true

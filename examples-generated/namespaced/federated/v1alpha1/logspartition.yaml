@@ -1,0 +1,27 @@
+apiVersion: federated.newrelic.m.upbound.io/v1alpha1
+kind: LogsPartition
+metadata:
+  annotations:
+    meta.upbound.io/example-id: federated/v1alpha1/logspartition
+  labels:
+    testing.upbound.io/example-name: foo
+  name: foo
+  namespace: upbound-system
+spec:
+  forProvider:
+    dataRetentionPolicy:
+    - duration: 365
+      unit: DAYS
+    description: test partition for logs
+    forwarderConfiguration:
+    - pipelineControl:
+      - partitionRule:
+        - expression: attributes["log.type"] == "partition"
+      type: PIPELINE_CONTROL
+    name: test-partition-logs
+    setupIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: setup
+    storage:
+    - dataLocationUri: s3://my-app-fed-logs/my_app_partition_logs
+      table: my_app_partition_logs

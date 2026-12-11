@@ -1,0 +1,38 @@
+apiVersion: team.newrelic.upbound.io/v1alpha1
+kind: Team
+metadata:
+  annotations:
+    meta.upbound.io/example-id: team/v1alpha1/team
+  labels:
+    testing.upbound.io/example-name: platform
+  name: platform
+spec:
+  forProvider:
+    aliases:
+    - platform
+    - infra
+    description: Owns core platform services and shared infrastructure
+    entities:
+    - MjUyMDUyOHxBUE18QVBQTElDQVRJT058MjE1MDM3Nzk1
+    - ${newrelic_scorecard.engineering_standards.id}
+    entityManagementMode: managed
+    managers:
+    - 1234567
+    members:
+    - 1234567
+    - 2345678
+    name: Platform Engineering
+    resources:
+    - content: https://github.com/example-org/platform
+      title: GitHub Repository
+      type: GITHUB
+    - content: https://example.slack.com/channels/platform-eng
+      title: Team Slack Channel
+      type: SLACK
+    tags:
+    - key: department
+      values:
+      - engineering
+    - key: tier
+      values:
+      - "1"

@@ -66,3 +66,99 @@ func (mg *Channel) ResolveReferences( // ResolveReferences of this Channel.
 
 	return nil
 }
+
+// ResolveReferences of this CompoundCondition.
+func (mg *CompoundCondition) ResolveReferences(ctx context.Context, c client.Reader) error {
+	var m xpresource.Managed
+	var l xpresource.ManagedList
+	r := reference.NewAPIResolver(c, mg)
+
+	var rsp reference.ResolutionResponse
+	var err error
+
+	for i3 := 0; i3 < len(mg.Spec.ForProvider.ComponentConditions); i3++ {
+		{
+			m, l, err = apisresolver.GetManagedResource("nrql.newrelic.upbound.io", "v1alpha1", "AlertCondition", "AlertConditionList")
+			if err != nil {
+				return errors.Wrap(err, "failed to get the reference target managed resource and its list for reference resolution")
+			}
+			rsp, err = r.Resolve(ctx, reference.ResolutionRequest{
+				CurrentValue: reference.FromPtrValue(mg.Spec.ForProvider.ComponentConditions[i3].ID),
+				Extract:      reference.ExternalName(),
+				Namespace:    mg.GetNamespace(),
+				Reference:    mg.Spec.ForProvider.ComponentConditions[i3].IDRef,
+				Selector:     mg.Spec.ForProvider.ComponentConditions[i3].IDSelector,
+				To:           reference.To{List: l, Managed: m},
+			})
+		}
+		if err != nil {
+			return errors.Wrap(err, "mg.Spec.ForProvider.ComponentConditions[i3].ID")
+		}
+		mg.Spec.ForProvider.ComponentConditions[i3].ID = reference.ToPtrValue(rsp.ResolvedValue)
+		mg.Spec.ForProvider.ComponentConditions[i3].IDRef = rsp.ResolvedReference
+
+	}
+	{
+		m, l, err = apisresolver.GetManagedResource("alert.newrelic.upbound.io", "v1alpha1", "Policy", "PolicyList")
+		if err != nil {
+			return errors.Wrap(err, "failed to get the reference target managed resource and its list for reference resolution")
+		}
+		rsp, err = r.Resolve(ctx, reference.ResolutionRequest{
+			CurrentValue: reference.FromFloatPtrValue(mg.Spec.ForProvider.PolicyID),
+			Extract:      reference.ExternalName(),
+			Namespace:    mg.GetNamespace(),
+			Reference:    mg.Spec.ForProvider.PolicyIDRef,
+			Selector:     mg.Spec.ForProvider.PolicyIDSelector,
+			To:           reference.To{List: l, Managed: m},
+		})
+	}
+	if err != nil {
+		return errors.Wrap(err, "mg.Spec.ForProvider.PolicyID")
+	}
+	mg.Spec.ForProvider.PolicyID = reference.ToFloatPtrValue(rsp.ResolvedValue)
+	mg.Spec.ForProvider.PolicyIDRef = rsp.ResolvedReference
+
+	for i3 := 0; i3 < len(mg.Spec.InitProvider.ComponentConditions); i3++ {
+		{
+			m, l, err = apisresolver.GetManagedResource("nrql.newrelic.upbound.io", "v1alpha1", "AlertCondition", "AlertConditionList")
+			if err != nil {
+				return errors.Wrap(err, "failed to get the reference target managed resource and its list for reference resolution")
+			}
+			rsp, err = r.Resolve(ctx, reference.ResolutionRequest{
+				CurrentValue: reference.FromPtrValue(mg.Spec.InitProvider.ComponentConditions[i3].ID),
+				Extract:      reference.ExternalName(),
+				Namespace:    mg.GetNamespace(),
+				Reference:    mg.Spec.InitProvider.ComponentConditions[i3].IDRef,
+				Selector:     mg.Spec.InitProvider.ComponentConditions[i3].IDSelector,
+				To:           reference.To{List: l, Managed: m},
+			})
+		}
+		if err != nil {
+			return errors.Wrap(err, "mg.Spec.InitProvider.ComponentConditions[i3].ID")
+		}
+		mg.Spec.InitProvider.ComponentConditions[i3].ID = reference.ToPtrValue(rsp.ResolvedValue)
+		mg.Spec.InitProvider.ComponentConditions[i3].IDRef = rsp.ResolvedReference
+
+	}
+	{
+		m, l, err = apisresolver.GetManagedResource("alert.newrelic.upbound.io", "v1alpha1", "Policy", "PolicyList")
+		if err != nil {
+			return errors.Wrap(err, "failed to get the reference target managed resource and its list for reference resolution")
+		}
+		rsp, err = r.Resolve(ctx, reference.ResolutionRequest{
+			CurrentValue: reference.FromFloatPtrValue(mg.Spec.InitProvider.PolicyID),
+			Extract:      reference.ExternalName(),
+			Namespace:    mg.GetNamespace(),
+			Reference:    mg.Spec.InitProvider.PolicyIDRef,
+			Selector:     mg.Spec.InitProvider.PolicyIDSelector,
+			To:           reference.To{List: l, Managed: m},
+		})
+	}
+	if err != nil {
+		return errors.Wrap(err, "mg.Spec.InitProvider.PolicyID")
+	}
+	mg.Spec.InitProvider.PolicyID = reference.ToFloatPtrValue(rsp.ResolvedValue)
+	mg.Spec.InitProvider.PolicyIDRef = rsp.ResolvedReference
+
+	return nil
+}

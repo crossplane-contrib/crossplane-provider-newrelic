@@ -1,0 +1,90 @@
+apiVersion: notebook.newrelic.m.upbound.io/v1alpha1
+kind: Notebook
+metadata:
+  annotations:
+    meta.upbound.io/example-id: notebook/v1alpha1/notebook
+  labels:
+    testing.upbound.io/example-name: incident_runbook
+  name: incident-runbook
+  namespace: upbound-system
+spec:
+  forProvider:
+    content: |
+      {
+        "type": "declarative",
+        "version": 1,
+        "content": [
+          {
+            "type": "container",
+            "props": { "layout": "stack" },
+            "content": [
+              {
+                "type": "widget",
+                "content": {
+                  "type": "visualization",
+                  "id": "viz.markdown",
+                  "props": {
+                    "text": "# Production API Incident\n\n**Status**: Resolved\n**Impact**: ~15% of API requests failed\n\nUse this notebook to walk through what happened and track action items."
+                  }
+                }
+              },
+              {
+                "type": "widget",
+                "props": { "title": "Peak error rate" },
+                "content": {
+                  "type": "visualization",
+                  "id": "viz.billboard",
+                  "props": {
+                    "nrqlQueries": [
+                      {
+                        "accountIds": [1234567],
+                        "query": "SELECT percentage(count(*), WHERE httpResponseCode >= 400) AS 'Error Rate %' FROM Transaction WHERE appName = '{{environment}}' SINCE 1 hour ago"
+                      }
+                    ],
+                    "thresholdsWithSeriesOverrides": {
+                      "thresholds": [
+                        { "to": 1,   "severity": "success"  },
+                        { "from": 1, "to": 5, "severity": "warning"  },
+                        { "from": 5, "severity": "critical" }
+                      ]
+                    }
+                  }
+                }
+              },
+              {
+                "type": "widget",
+                "props": { "title": "Error rate over time" },
+                "content": {
+                  "type": "visualization",
+                  "id": "viz.line",
+                  "props": {
+                    "nrqlQueries": [
+                      {
+                        "accountIds": [1234567],
+                        "query": "SELECT percentage(count(*), WHERE httpResponseCode >= 400) FROM Transaction WHERE appName = '{{environment}}' TIMESERIES 1 minute SINCE 1 hour ago"
+                      }
+                    ],
+                    "legend":    { "enabled": true },
+                    "yAxisLeft": { "zero": true },
+                    "nullValues": { "nullValue": "zero" }
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      }
+    title: Production API Incident - Investigation
+    variables: |
+      [
+        {
+          "from": "list",
+          "name": "environment",
+          "label": "Environment",
+          "defaults": ["api-production"],
+          "items": [
+            { "value": "api-production" },
+            { "value": "api-staging" }
+          ]
+        }
+      ]

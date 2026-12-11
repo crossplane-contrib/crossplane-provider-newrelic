@@ -1,0 +1,1441 @@
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  annotations:
+    controller-gen.kubebuilder.io/version: v0.20.1
+  name: flows.pathpoint.newrelic.m.upbound.io
+spec:
+  group: pathpoint.newrelic.m.upbound.io
+  names:
+    categories:
+    - crossplane
+    - managed
+    - newrelic
+    kind: Flow
+    listKind: FlowList
+    plural: flows
+    singular: flow
+  scope: Namespaced
+  versions:
+  - additionalPrinterColumns:
+    - jsonPath: .status.conditions[?(@.type=='Synced')].status
+      name: SYNCED
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Ready')].status
+      name: READY
+      type: string
+    - jsonPath: .metadata.annotations.crossplane\.io/external-name
+      name: EXTERNAL-NAME
+      type: string
+    - jsonPath: .metadata.creationTimestamp
+      name: AGE
+      type: date
+    name: v1alpha1
+    schema:
+      openAPIV3Schema:
+        description: Flow is the Schema for the Flows API. Create and manage a New
+          Relic Pathpoint flow.
+        properties:
+          apiVersion:
+            description: |-
+              APIVersion defines the versioned schema of this representation of an object.
+              Servers should convert recognized schemas to the latest internal value, and
+              may reject unrecognized values.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
+            type: string
+          kind:
+            description: |-
+              Kind is a string value representing the REST resource this object represents.
+              Servers may infer this from the endpoint the client submits requests to.
+              Cannot be updated.
+              In CamelCase.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
+            type: string
+          metadata:
+            type: object
+          spec:
+            description: FlowSpec defines the desired state of Flow
+            properties:
+              forProvider:
+                properties:
+                  accountId:
+                    description: |-
+                      The New Relic account ID that owns this Pathpoint flow. Defaults to the provider account ID.
+                      The New Relic account ID that owns this Pathpoint flow.
+                    type: number
+                  category:
+                    description: |-
+                      A category used to group flows (e.g. Marketing, Checkout).
+                      Optional category used to group flows (e.g. Marketing, Checkout).
+                    type: string
+                  description:
+                    description: |-
+                      A brief description of the flow.
+                      Optional description of the flow.
+                    type: string
+                  healthRollup:
+                    description: |-
+                      Health rollup strategy for the flow, derived from its stages. Valid values: ALERT_CONDITIONS, AUTOMATIC_ROLL_UP.
+                      Health rollup strategy: ALERT_CONDITIONS or AUTOMATIC_ROLL_UP.
+                    type: string
+                  kpis:
+                    description: |-
+                      A list of Key Performance Indicators tracked at the flow level. See Nested  below for details.
+                      KPIs tracked at the flow level.
+                    items:
+                      properties:
+                        accountId:
+                          description: |-
+                            The account whose data this KPI queries. Defaults to the flow's account ID.
+                            Account ID this KPI belongs to. Defaults to the flow's account_id.
+                          type: number
+                        category:
+                          description: |-
+                            A label used to group related KPIs (e.g. Revenue, Reliability).
+                            Optional category to group KPIs.
+                          type: string
+                        description:
+                          description: |-
+                            A short description explaining what the KPI measures.
+                            Optional description.
+                          type: string
+                        name:
+                          description: |-
+                            The display name of the KPI.
+                            Display name of the KPI.
+                          type: string
+                        query:
+                          description: |-
+                            The NRQL query definition for this KPI. See Nested  below for details.
+                            NRQL query definition for this KPI.
+                          items:
+                            properties:
+                              from:
+                                description: |-
+                                  The NRQL event type to query (e.g. Transaction, JavaScriptError).
+                                  Data source to query from (e.g., Transaction, Metric, Log).
+                                type: string
+                              select:
+                                description: |-
+                                  The aggregation to compute. See Nested  below for details.
+                                  SELECT clause defining what to aggregate.
+                                items:
+                                  properties:
+                                    aggregationType:
+                                      description: |-
+                                        The aggregation function. Valid values: AVERAGE, COUNT, HISTOGRAM, MAX, MIN, PERCENTILE, SUM, UNIQUE_COUNT.
+                                        Aggregation function: AVERAGE, COUNT, HISTOGRAM, MAX, MIN, PERCENTILE, SUM, UNIQUE_COUNT.
+                                      type: string
+                                    alias:
+                                      description: |-
+                                        A display name for the aggregated result.
+                                        Optional alias for the aggregated value.
+                                      type: string
+                                    attribute:
+                                      description: |-
+                                        The event attribute to aggregate. Required for all functions except COUNT.
+                                        Attribute name to aggregate. Required for all functions except COUNT.
+                                      type: string
+                                    threshold:
+                                      description: |-
+                                        A threshold value used by the selected aggregation function (e.g. the percentile for PERCENTILE).
+                                        Threshold used in the selected function.
+                                      type: number
+                                  type: object
+                                type: array
+                              timeWindow:
+                                description: |-
+                                  The time window over which the KPI is evaluated. Provide either custom_range or relative_range, not both. See Nested  below for details.
+                                  Time window for KPI evaluation.
+                                items:
+                                  properties:
+                                    customRange:
+                                      description: |-
+                                        A raw NRQL time expression, e.g. SINCE 3 days ago COMPARE WITH 1 day ago. Mutually exclusive with relative_range.
+                                        Raw NRQL time fragment, e.g. 'SINCE 3 days ago COMPARE WITH 1 day ago'. Mutually exclusive with relative_range.
+                                      type: string
+                                    relativeRange:
+                                      description: |-
+                                        A relative time window built from predefined durations. Mutually exclusive with custom_range. See Nested  below for details.
+                                        Relative time window. Mutually exclusive with custom_range.
+                                      items:
+                                        properties:
+                                          compareAgainst:
+                                            description: |-
+                                              An earlier window to compare the current result against (maps to NRQL COMPARE WITH). Valid values are the same as since.
+                                              The earlier window to compare against.
+                                            type: string
+                                          since:
+                                            description: |-
+                                              How far back the KPI is evaluated (maps to NRQL SINCE). Valid values: THIRTY_MINUTES, SIXTY_MINUTES, THREE_HOURS, SIX_HOURS, TWENTY_FOUR_HOURS, SEVEN_DAYS, THIRTY_DAYS.
+                                              How far back the KPI is evaluated.
+                                            type: string
+                                        type: object
+                                      type: array
+                                  type: object
+                                type: array
+                              where:
+                                description: |-
+                                  A NRQL WHERE clause to filter which events are included.
+                                  Optional WHERE clause to filter data.
+                                type: string
+                            type: object
+                          type: array
+                      type: object
+                    type: array
+                  name:
+                    description: |-
+                      The display name of the Pathpoint flow.
+                      Display name of the Pathpoint flow.
+                    type: string
+                  refreshInterval:
+                    description: |-
+                      How often the flow, stage, level, and step health statuses are refreshed. Defaults to ONE_MINUTE if not set. Valid values: ONE_MINUTE, FIVE_MINUTES, TEN_MINUTES, FIFTEEN_MINUTES, THIRTY_MINUTES.
+                      How often health statuses refresh: ONE_MINUTE, FIVE_MINUTES, TEN_MINUTES, FIFTEEN_MINUTES, THIRTY_MINUTES.
+                    type: string
+                  stages:
+                    description: |-
+                      An ordered list of stages that make up this flow. Maximum 50 stages. A flow can be created without stages and stages can be added later. See Nested  below for details.
+                      Ordered list of stages that make up this flow.
+                    items:
+                      properties:
+                        healthRollup:
+                          description: |-
+                            How this stage's health is derived from its levels. Defaults to AUTOMATIC_ROLL_UP. Valid values: ALERT_CONDITIONS, AUTOMATIC_ROLL_UP.
+                            Health rollup strategy: ALERT_CONDITIONS or AUTOMATIC_ROLL_UP.
+                          type: string
+                        isExcluded:
+                          description: |-
+                            When true, this stage is excluded from the flow's health calculation without being deleted. Defaults to false.
+                            When true, this stage is excluded from flow health calculation.
+                          type: boolean
+                        levels:
+                          description: |-
+                            An ordered list of levels within this stage. Maximum 50 levels. See Nested  below for details.
+                            Ordered list of levels within this stage.
+                          items:
+                            properties:
+                              steps:
+                                description: |-
+                                  An ordered list of steps within this level. Maximum 50 steps. See Nested  below for details.
+                                  Ordered list of steps within this level.
+                                items:
+                                  properties:
+                                    config:
+                                      description: |-
+                                        Health evaluation thresholds for this step. See Nested  below for details.
+                                        Health evaluation configuration for this step.
+                                      items:
+                                        properties:
+                                          healthRollup:
+                                            description: |-
+                                              How this stage's health is derived from its levels. Defaults to AUTOMATIC_ROLL_UP. Valid values: ALERT_CONDITIONS, AUTOMATIC_ROLL_UP.
+                                              How step health is rolled up: BEST_STATUS_WINS or WORST_STATUS_WINS.
+                                            type: string
+                                          thresholdType:
+                                            description: |-
+                                              or-nothing rollup, require a FIXED count or PERCENTAGE of signals to be healthy before the step is considered healthy.
+                                              Whether threshold is FIXED or PERCENTAGE.
+                                            type: string
+                                          thresholdValue:
+                                            description: |-
+                                              The numeric threshold value applied against threshold_type to determine step health.
+                                              Numeric threshold value for step health evaluation.
+                                            type: number
+                                        type: object
+                                      type: array
+                                    entitySearchQuery:
+                                      description: |-
+                                        A dynamic filter that the API evaluates at each refresh to auto-discover matching signals. See Nested  below for details.
+                                        Filter query used to fetch signals for this step.
+                                      items:
+                                        properties:
+                                          isExcluded:
+                                            description: |-
+                                              When true, this step is excluded from the level's health calculation without being deleted. Defaults to false.
+                                              When true, this query is excluded from health calculation.
+                                            type: boolean
+                                          query:
+                                            description: |-
+                                              The NRQL query definition for this KPI. See Nested  below for details.
+                                              Filter query for signals, e.g. domain='NR1' AND type='APPLICATION'.
+                                            type: string
+                                        type: object
+                                      type: array
+                                    isExcluded:
+                                      description: |-
+                                        When true, this step is excluded from the level's health calculation without being deleted. Defaults to false.
+                                        When true, this step is excluded from level health calculation.
+                                      type: boolean
+                                    link:
+                                      description: |-
+                                        A URL to an external resource associated with this step.
+                                        Optional URL to an external resource.
+                                      type: string
+                                    name:
+                                      description: |-
+                                        The display name of the step.
+                                        Display name of the step.
+                                      type: string
+                                    scopedAccounts:
+                                      description: |-
+                                        A list of account IDs to restrict this step's signal search to. Useful in multi-account setups to prevent signals from unrelated accounts being included.
+                                        Account IDs whose data is scoped to this step.
+                                      items:
+                                        type: number
+                                      type: array
+                                    signals:
+                                      description: |-
+                                        Explicitly pinned signals for this step. See Nested  below for details.
+                                        Entity signals associated with this step.
+                                      items:
+                                        properties:
+                                          guid:
+                                            description: |-
+                                              The entity GUID of the signal to attach.
+                                              Entity GUID of the signal.
+                                            type: string
+                                          isExcluded:
+                                            description: |-
+                                              When true, this step is excluded from the level's health calculation without being deleted. Defaults to false.
+                                              When true, this signal is excluded from step health calculation.
+                                            type: boolean
+                                          name:
+                                            description: |-
+                                              The display name of the step.
+                                              Display name of the signal.
+                                            type: string
+                                          type:
+                                            description: |-
+                                              Whether the GUID refers to a monitored entity (ENTITY) or an alert condition (ALERT). Valid values: ENTITY, ALERT.
+                                              Whether this GUID belongs to an entity or an alert condition: ENTITY or ALERT.
+                                            type: string
+                                        type: object
+                                      type: array
+                                  type: object
+                                type: array
+                            type: object
+                          type: array
+                        link:
+                          description: |-
+                            A URL to an external resource (e.g. runbook, wiki page) associated with this stage.
+                            Optional URL to an external resource.
+                          type: string
+                        name:
+                          description: |-
+                            The display name of the stage.
+                            Display name of the stage.
+                          type: string
+                        related:
+                          description: |-
+                            Controls the stage's visual shape and position in the sequential chain. See Nested  below for details.
+                            Relationship role of this stage within the flow.
+                          items:
+                            properties:
+                              source:
+                                description: |-
+                                  When true, this stage has an incoming connection from the preceding stage. Defaults to false.
+                                  When true, this stage acts as a source to other stages.
+                                type: boolean
+                              target:
+                                description: |-
+                                  When true, this stage has an outgoing connection to the following stage. Defaults to false.
+                                  When true, this stage acts as a target to other stages.
+                                type: boolean
+                            type: object
+                          type: array
+                        stageKpis:
+                          description: |-
+                            KPIs scoped to this stage only. Uses the same schema as the top-level kpis blocks.
+                            KPIs tracked at the stage level.
+                          items:
+                            properties:
+                              accountId:
+                                description: |-
+                                  The account whose data this KPI queries. Defaults to the flow's account ID.
+                                  Account ID this KPI belongs to. Defaults to the flow's account_id.
+                                type: number
+                              category:
+                                description: |-
+                                  A label used to group related KPIs (e.g. Revenue, Reliability).
+                                  Optional category to group KPIs.
+                                type: string
+                              description:
+                                description: |-
+                                  A short description explaining what the KPI measures.
+                                  Optional description.
+                                type: string
+                              name:
+                                description: |-
+                                  The display name of the step.
+                                  Display name of the KPI.
+                                type: string
+                              query:
+                                description: |-
+                                  The NRQL query definition for this KPI. See Nested  below for details.
+                                  NRQL query definition for this KPI.
+                                items:
+                                  properties:
+                                    from:
+                                      description: |-
+                                        The NRQL event type to query (e.g. Transaction, JavaScriptError).
+                                        Data source to query from (e.g., Transaction, Metric, Log).
+                                      type: string
+                                    select:
+                                      description: |-
+                                        The aggregation to compute. See Nested  below for details.
+                                        SELECT clause defining what to aggregate.
+                                      items:
+                                        properties:
+                                          aggregationType:
+                                            description: |-
+                                              The aggregation function. Valid values: AVERAGE, COUNT, HISTOGRAM, MAX, MIN, PERCENTILE, SUM, UNIQUE_COUNT.
+                                              Aggregation function: AVERAGE, COUNT, HISTOGRAM, MAX, MIN, PERCENTILE, SUM, UNIQUE_COUNT.
+                                            type: string
+                                          alias:
+                                            description: |-
+                                              A display name for the aggregated result.
+                                              Optional alias for the aggregated value.
+                                            type: string
+                                          attribute:
+                                            description: |-
+                                              The event attribute to aggregate. Required for all functions except COUNT.
+                                              Attribute name to aggregate. Required for all functions except COUNT.
+                                            type: string
+                                          threshold:
+                                            description: |-
+                                              A threshold value used by the selected aggregation function (e.g. the percentile for PERCENTILE).
+                                              Threshold used in the selected function.
+                                            type: number
+                                        type: object
+                                      type: array
+                                    timeWindow:
+                                      description: |-
+                                        The time window over which the KPI is evaluated. Provide either custom_range or relative_range, not both. See Nested  below for details.
+                                        Time window for KPI evaluation.
+                                      items:
+                                        properties:
+                                          customRange:
+                                            description: |-
+                                              A raw NRQL time expression, e.g. SINCE 3 days ago COMPARE WITH 1 day ago. Mutually exclusive with relative_range.
+                                              Raw NRQL time fragment, e.g. 'SINCE 3 days ago COMPARE WITH 1 day ago'. Mutually exclusive with relative_range.
+                                            type: string
+                                          relativeRange:
+                                            description: |-
+                                              A relative time window built from predefined durations. Mutually exclusive with custom_range. See Nested  below for details.
+                                              Relative time window. Mutually exclusive with custom_range.
+                                            items:
+                                              properties:
+                                                compareAgainst:
+                                                  description: |-
+                                                    An earlier window to compare the current result against (maps to NRQL COMPARE WITH). Valid values are the same as since.
+                                                    The earlier window to compare against.
+                                                  type: string
+                                                since:
+                                                  description: |-
+                                                    How far back the KPI is evaluated (maps to NRQL SINCE). Valid values: THIRTY_MINUTES, SIXTY_MINUTES, THREE_HOURS, SIX_HOURS, TWENTY_FOUR_HOURS, SEVEN_DAYS, THIRTY_DAYS.
+                                                    How far back the KPI is evaluated.
+                                                  type: string
+                                              type: object
+                                            type: array
+                                        type: object
+                                      type: array
+                                    where:
+                                      description: |-
+                                        A NRQL WHERE clause to filter which events are included.
+                                        Optional WHERE clause to filter data.
+                                      type: string
+                                  type: object
+                                type: array
+                            type: object
+                          type: array
+                      type: object
+                    type: array
+                type: object
+              initProvider:
+                description: |-
+                  THIS IS A BETA FIELD. It will be honored
+                  unless the Management Policies feature flag is disabled.
+                  InitProvider holds the same fields as ForProvider, with the exception
+                  of Identifier and other resource reference fields. The fields that are
+                  in InitProvider are merged into ForProvider when the resource is created.
+                  The same fields are also added to the terraform ignore_changes hook, to
+                  avoid updating them after creation. This is useful for fields that are
+                  required on creation, but we do not desire to update them after creation,
+                  for example because of an external controller is managing them, like an
+                  autoscaler.
+                properties:
+                  accountId:
+                    description: |-
+                      The New Relic account ID that owns this Pathpoint flow. Defaults to the provider account ID.
+                      The New Relic account ID that owns this Pathpoint flow.
+                    type: number
+                  category:
+                    description: |-
+                      A category used to group flows (e.g. Marketing, Checkout).
+                      Optional category used to group flows (e.g. Marketing, Checkout).
+                    type: string
+                  description:
+                    description: |-
+                      A brief description of the flow.
+                      Optional description of the flow.
+                    type: string
+                  healthRollup:
+                    description: |-
+                      Health rollup strategy for the flow, derived from its stages. Valid values: ALERT_CONDITIONS, AUTOMATIC_ROLL_UP.
+                      Health rollup strategy: ALERT_CONDITIONS or AUTOMATIC_ROLL_UP.
+                    type: string
+                  kpis:
+                    description: |-
+                      A list of Key Performance Indicators tracked at the flow level. See Nested  below for details.
+                      KPIs tracked at the flow level.
+                    items:
+                      properties:
+                        accountId:
+                          description: |-
+                            The account whose data this KPI queries. Defaults to the flow's account ID.
+                            Account ID this KPI belongs to. Defaults to the flow's account_id.
+                          type: number
+                        category:
+                          description: |-
+                            A label used to group related KPIs (e.g. Revenue, Reliability).
+                            Optional category to group KPIs.
+                          type: string
+                        description:
+                          description: |-
+                            A short description explaining what the KPI measures.
+                            Optional description.
+                          type: string
+                        name:
+                          description: |-
+                            The display name of the KPI.
+                            Display name of the KPI.
+                          type: string
+                        query:
+                          description: |-
+                            The NRQL query definition for this KPI. See Nested  below for details.
+                            NRQL query definition for this KPI.
+                          items:
+                            properties:
+                              from:
+                                description: |-
+                                  The NRQL event type to query (e.g. Transaction, JavaScriptError).
+                                  Data source to query from (e.g., Transaction, Metric, Log).
+                                type: string
+                              select:
+                                description: |-
+                                  The aggregation to compute. See Nested  below for details.
+                                  SELECT clause defining what to aggregate.
+                                items:
+                                  properties:
+                                    aggregationType:
+                                      description: |-
+                                        The aggregation function. Valid values: AVERAGE, COUNT, HISTOGRAM, MAX, MIN, PERCENTILE, SUM, UNIQUE_COUNT.
+                                        Aggregation function: AVERAGE, COUNT, HISTOGRAM, MAX, MIN, PERCENTILE, SUM, UNIQUE_COUNT.
+                                      type: string
+                                    alias:
+                                      description: |-
+                                        A display name for the aggregated result.
+                                        Optional alias for the aggregated value.
+                                      type: string
+                                    attribute:
+                                      description: |-
+                                        The event attribute to aggregate. Required for all functions except COUNT.
+                                        Attribute name to aggregate. Required for all functions except COUNT.
+                                      type: string
+                                    threshold:
+                                      description: |-
+                                        A threshold value used by the selected aggregation function (e.g. the percentile for PERCENTILE).
+                                        Threshold used in the selected function.
+                                      type: number
+                                  type: object
+                                type: array
+                              timeWindow:
+                                description: |-
+                                  The time window over which the KPI is evaluated. Provide either custom_range or relative_range, not both. See Nested  below for details.
+                                  Time window for KPI evaluation.
+                                items:
+                                  properties:
+                                    customRange:
+                                      description: |-
+                                        A raw NRQL time expression, e.g. SINCE 3 days ago COMPARE WITH 1 day ago. Mutually exclusive with relative_range.
+                                        Raw NRQL time fragment, e.g. 'SINCE 3 days ago COMPARE WITH 1 day ago'. Mutually exclusive with relative_range.
+                                      type: string
+                                    relativeRange:
+                                      description: |-
+                                        A relative time window built from predefined durations. Mutually exclusive with custom_range. See Nested  below for details.
+                                        Relative time window. Mutually exclusive with custom_range.
+                                      items:
+                                        properties:
+                                          compareAgainst:
+                                            description: |-
+                                              An earlier window to compare the current result against (maps to NRQL COMPARE WITH). Valid values are the same as since.
+                                              The earlier window to compare against.
+                                            type: string
+                                          since:
+                                            description: |-
+                                              How far back the KPI is evaluated (maps to NRQL SINCE). Valid values: THIRTY_MINUTES, SIXTY_MINUTES, THREE_HOURS, SIX_HOURS, TWENTY_FOUR_HOURS, SEVEN_DAYS, THIRTY_DAYS.
+                                              How far back the KPI is evaluated.
+                                            type: string
+                                        type: object
+                                      type: array
+                                  type: object
+                                type: array
+                              where:
+                                description: |-
+                                  A NRQL WHERE clause to filter which events are included.
+                                  Optional WHERE clause to filter data.
+                                type: string
+                            type: object
+                          type: array
+                      type: object
+                    type: array
+                  name:
+                    description: |-
+                      The display name of the Pathpoint flow.
+                      Display name of the Pathpoint flow.
+                    type: string
+                  refreshInterval:
+                    description: |-
+                      How often the flow, stage, level, and step health statuses are refreshed. Defaults to ONE_MINUTE if not set. Valid values: ONE_MINUTE, FIVE_MINUTES, TEN_MINUTES, FIFTEEN_MINUTES, THIRTY_MINUTES.
+                      How often health statuses refresh: ONE_MINUTE, FIVE_MINUTES, TEN_MINUTES, FIFTEEN_MINUTES, THIRTY_MINUTES.
+                    type: string
+                  stages:
+                    description: |-
+                      An ordered list of stages that make up this flow. Maximum 50 stages. A flow can be created without stages and stages can be added later. See Nested  below for details.
+                      Ordered list of stages that make up this flow.
+                    items:
+                      properties:
+                        healthRollup:
+                          description: |-
+                            How this stage's health is derived from its levels. Defaults to AUTOMATIC_ROLL_UP. Valid values: ALERT_CONDITIONS, AUTOMATIC_ROLL_UP.
+                            Health rollup strategy: ALERT_CONDITIONS or AUTOMATIC_ROLL_UP.
+                          type: string
+                        isExcluded:
+                          description: |-
+                            When true, this stage is excluded from the flow's health calculation without being deleted. Defaults to false.
+                            When true, this stage is excluded from flow health calculation.
+                          type: boolean
+                        levels:
+                          description: |-
+                            An ordered list of levels within this stage. Maximum 50 levels. See Nested  below for details.
+                            Ordered list of levels within this stage.
+                          items:
+                            properties:
+                              steps:
+                                description: |-
+                                  An ordered list of steps within this level. Maximum 50 steps. See Nested  below for details.
+                                  Ordered list of steps within this level.
+                                items:
+                                  properties:
+                                    config:
+                                      description: |-
+                                        Health evaluation thresholds for this step. See Nested  below for details.
+                                        Health evaluation configuration for this step.
+                                      items:
+                                        properties:
+                                          healthRollup:
+                                            description: |-
+                                              How this stage's health is derived from its levels. Defaults to AUTOMATIC_ROLL_UP. Valid values: ALERT_CONDITIONS, AUTOMATIC_ROLL_UP.
+                                              How step health is rolled up: BEST_STATUS_WINS or WORST_STATUS_WINS.
+                                            type: string
+                                          thresholdType:
+                                            description: |-
+                                              or-nothing rollup, require a FIXED count or PERCENTAGE of signals to be healthy before the step is considered healthy.
+                                              Whether threshold is FIXED or PERCENTAGE.
+                                            type: string
+                                          thresholdValue:
+                                            description: |-
+                                              The numeric threshold value applied against threshold_type to determine step health.
+                                              Numeric threshold value for step health evaluation.
+                                            type: number
+                                        type: object
+                                      type: array
+                                    entitySearchQuery:
+                                      description: |-
+                                        A dynamic filter that the API evaluates at each refresh to auto-discover matching signals. See Nested  below for details.
+                                        Filter query used to fetch signals for this step.
+                                      items:
+                                        properties:
+                                          isExcluded:
+                                            description: |-
+                                              When true, this step is excluded from the level's health calculation without being deleted. Defaults to false.
+                                              When true, this query is excluded from health calculation.
+                                            type: boolean
+                                          query:
+                                            description: |-
+                                              The NRQL query definition for this KPI. See Nested  below for details.
+                                              Filter query for signals, e.g. domain='NR1' AND type='APPLICATION'.
+                                            type: string
+                                        type: object
+                                      type: array
+                                    isExcluded:
+                                      description: |-
+                                        When true, this step is excluded from the level's health calculation without being deleted. Defaults to false.
+                                        When true, this step is excluded from level health calculation.
+                                      type: boolean
+                                    link:
+                                      description: |-
+                                        A URL to an external resource associated with this step.
+                                        Optional URL to an external resource.
+                                      type: string
+                                    name:
+                                      description: |-
+                                        The display name of the step.
+                                        Display name of the step.
+                                      type: string
+                                    scopedAccounts:
+                                      description: |-
+                                        A list of account IDs to restrict this step's signal search to. Useful in multi-account setups to prevent signals from unrelated accounts being included.
+                                        Account IDs whose data is scoped to this step.
+                                      items:
+                                        type: number
+                                      type: array
+                                    signals:
+                                      description: |-
+                                        Explicitly pinned signals for this step. See Nested  below for details.
+                                        Entity signals associated with this step.
+                                      items:
+                                        properties:
+                                          guid:
+                                            description: |-
+                                              The entity GUID of the signal to attach.
+                                              Entity GUID of the signal.
+                                            type: string
+                                          isExcluded:
+                                            description: |-
+                                              When true, this step is excluded from the level's health calculation without being deleted. Defaults to false.
+                                              When true, this signal is excluded from step health calculation.
+                                            type: boolean
+                                          name:
+                                            description: |-
+                                              The display name of the step.
+                                              Display name of the signal.
+                                            type: string
+                                          type:
+                                            description: |-
+                                              Whether the GUID refers to a monitored entity (ENTITY) or an alert condition (ALERT). Valid values: ENTITY, ALERT.
+                                              Whether this GUID belongs to an entity or an alert condition: ENTITY or ALERT.
+                                            type: string
+                                        type: object
+                                      type: array
+                                  type: object
+                                type: array
+                            type: object
+                          type: array
+                        link:
+                          description: |-
+                            A URL to an external resource (e.g. runbook, wiki page) associated with this stage.
+                            Optional URL to an external resource.
+                          type: string
+                        name:
+                          description: |-
+                            The display name of the stage.
+                            Display name of the stage.
+                          type: string
+                        related:
+                          description: |-
+                            Controls the stage's visual shape and position in the sequential chain. See Nested  below for details.
+                            Relationship role of this stage within the flow.
+                          items:
+                            properties:
+                              source:
+                                description: |-
+                                  When true, this stage has an incoming connection from the preceding stage. Defaults to false.
+                                  When true, this stage acts as a source to other stages.
+                                type: boolean
+                              target:
+                                description: |-
+                                  When true, this stage has an outgoing connection to the following stage. Defaults to false.
+                                  When true, this stage acts as a target to other stages.
+                                type: boolean
+                            type: object
+                          type: array
+                        stageKpis:
+                          description: |-
+                            KPIs scoped to this stage only. Uses the same schema as the top-level kpis blocks.
+                            KPIs tracked at the stage level.
+                          items:
+                            properties:
+                              accountId:
+                                description: |-
+                                  The account whose data this KPI queries. Defaults to the flow's account ID.
+                                  Account ID this KPI belongs to. Defaults to the flow's account_id.
+                                type: number
+                              category:
+                                description: |-
+                                  A label used to group related KPIs (e.g. Revenue, Reliability).
+                                  Optional category to group KPIs.
+                                type: string
+                              description:
+                                description: |-
+                                  A short description explaining what the KPI measures.
+                                  Optional description.
+                                type: string
+                              name:
+                                description: |-
+                                  The display name of the step.
+                                  Display name of the KPI.
+                                type: string
+                              query:
+                                description: |-
+                                  The NRQL query definition for this KPI. See Nested  below for details.
+                                  NRQL query definition for this KPI.
+                                items:
+                                  properties:
+                                    from:
+                                      description: |-
+                                        The NRQL event type to query (e.g. Transaction, JavaScriptError).
+                                        Data source to query from (e.g., Transaction, Metric, Log).
+                                      type: string
+                                    select:
+                                      description: |-
+                                        The aggregation to compute. See Nested  below for details.
+                                        SELECT clause defining what to aggregate.
+                                      items:
+                                        properties:
+                                          aggregationType:
+                                            description: |-
+                                              The aggregation function. Valid values: AVERAGE, COUNT, HISTOGRAM, MAX, MIN, PERCENTILE, SUM, UNIQUE_COUNT.
+                                              Aggregation function: AVERAGE, COUNT, HISTOGRAM, MAX, MIN, PERCENTILE, SUM, UNIQUE_COUNT.
+                                            type: string
+                                          alias:
+                                            description: |-
+                                              A display name for the aggregated result.
+                                              Optional alias for the aggregated value.
+                                            type: string
+                                          attribute:
+                                            description: |-
+                                              The event attribute to aggregate. Required for all functions except COUNT.
+                                              Attribute name to aggregate. Required for all functions except COUNT.
+                                            type: string
+                                          threshold:
+                                            description: |-
+                                              A threshold value used by the selected aggregation function (e.g. the percentile for PERCENTILE).
+                                              Threshold used in the selected function.
+                                            type: number
+                                        type: object
+                                      type: array
+                                    timeWindow:
+                                      description: |-
+                                        The time window over which the KPI is evaluated. Provide either custom_range or relative_range, not both. See Nested  below for details.
+                                        Time window for KPI evaluation.
+                                      items:
+                                        properties:
+                                          customRange:
+                                            description: |-
+                                              A raw NRQL time expression, e.g. SINCE 3 days ago COMPARE WITH 1 day ago. Mutually exclusive with relative_range.
+                                              Raw NRQL time fragment, e.g. 'SINCE 3 days ago COMPARE WITH 1 day ago'. Mutually exclusive with relative_range.
+                                            type: string
+                                          relativeRange:
+                                            description: |-
+                                              A relative time window built from predefined durations. Mutually exclusive with custom_range. See Nested  below for details.
+                                              Relative time window. Mutually exclusive with custom_range.
+                                            items:
+                                              properties:
+                                                compareAgainst:
+                                                  description: |-
+                                                    An earlier window to compare the current result against (maps to NRQL COMPARE WITH). Valid values are the same as since.
+                                                    The earlier window to compare against.
+                                                  type: string
+                                                since:
+                                                  description: |-
+                                                    How far back the KPI is evaluated (maps to NRQL SINCE). Valid values: THIRTY_MINUTES, SIXTY_MINUTES, THREE_HOURS, SIX_HOURS, TWENTY_FOUR_HOURS, SEVEN_DAYS, THIRTY_DAYS.
+                                                    How far back the KPI is evaluated.
+                                                  type: string
+                                              type: object
+                                            type: array
+                                        type: object
+                                      type: array
+                                    where:
+                                      description: |-
+                                        A NRQL WHERE clause to filter which events are included.
+                                        Optional WHERE clause to filter data.
+                                      type: string
+                                  type: object
+                                type: array
+                            type: object
+                          type: array
+                      type: object
+                    type: array
+                type: object
+              managementPolicies:
+                default:
+                - '*'
+                description: |-
+                  THIS IS A BETA FIELD. It is on by default but can be opted out
+                  through a Crossplane feature flag.
+                  ManagementPolicies specify the array of actions Crossplane is allowed to
+                  take on the managed and external resources.
+                  See the design doc for more information: https://github.com/crossplane/crossplane/blob/499895a25d1a1a0ba1604944ef98ac7a1a71f197/design/design-doc-observe-only-resources.md?plain=1#L223
+                  and this one: https://github.com/crossplane/crossplane/blob/444267e84783136daa93568b364a5f01228cacbe/design/one-pager-ignore-changes.md
+                items:
+                  description: |-
+                    A ManagementAction represents an action that the Crossplane controllers
+                    can take on an external resource.
+                  enum:
+                  - Observe
+                  - Create
+                  - Update
+                  - Delete
+                  - LateInitialize
+                  - '*'
+                  type: string
+                type: array
+              providerConfigRef:
+                default:
+                  kind: ClusterProviderConfig
+                  name: default
+                description: |-
+                  ProviderConfigReference specifies how the provider that will be used to
+                  create, observe, update, and delete this managed resource should be
+                  configured.
+                properties:
+                  kind:
+                    description: Kind of the referenced object.
+                    type: string
+                  name:
+                    description: Name of the referenced object.
+                    type: string
+                required:
+                - kind
+                - name
+                type: object
+              writeConnectionSecretToRef:
+                description: |-
+                  WriteConnectionSecretToReference specifies the namespace and name of a
+                  Secret to which any connection details for this managed resource should
+                  be written. Connection details frequently include the endpoint, username,
+                  and password required to connect to the managed resource.
+                properties:
+                  name:
+                    description: Name of the secret.
+                    type: string
+                required:
+                - name
+                type: object
+            required:
+            - forProvider
+            type: object
+            x-kubernetes-validations:
+            - message: spec.forProvider.name is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.name)
+                || (has(self.initProvider) && has(self.initProvider.name))'
+          status:
+            description: FlowStatus defines the observed state of Flow.
+            properties:
+              atProvider:
+                properties:
+                  accountId:
+                    description: |-
+                      The New Relic account ID that owns this Pathpoint flow. Defaults to the provider account ID.
+                      The New Relic account ID that owns this Pathpoint flow.
+                    type: number
+                  category:
+                    description: |-
+                      A category used to group flows (e.g. Marketing, Checkout).
+                      Optional category used to group flows (e.g. Marketing, Checkout).
+                    type: string
+                  description:
+                    description: |-
+                      A brief description of the flow.
+                      Optional description of the flow.
+                    type: string
+                  guid:
+                    description: |-
+                      The entity GUID assigned to this Pathpoint flow in New Relic.
+                      The entity GUID assigned to this Pathpoint flow.
+                    type: string
+                  healthRollup:
+                    description: |-
+                      Health rollup strategy for the flow, derived from its stages. Valid values: ALERT_CONDITIONS, AUTOMATIC_ROLL_UP.
+                      Health rollup strategy: ALERT_CONDITIONS or AUTOMATIC_ROLL_UP.
+                    type: string
+                  id:
+                    description: The internal ID of the stage-level KPI. Populated
+                      after creation.
+                    type: string
+                  kpis:
+                    description: |-
+                      A list of Key Performance Indicators tracked at the flow level. See Nested  below for details.
+                      KPIs tracked at the flow level.
+                    items:
+                      properties:
+                        accountId:
+                          description: |-
+                            The account whose data this KPI queries. Defaults to the flow's account ID.
+                            Account ID this KPI belongs to. Defaults to the flow's account_id.
+                          type: number
+                        category:
+                          description: |-
+                            A label used to group related KPIs (e.g. Revenue, Reliability).
+                            Optional category to group KPIs.
+                          type: string
+                        description:
+                          description: |-
+                            A short description explaining what the KPI measures.
+                            Optional description.
+                          type: string
+                        id:
+                          description: |-
+                            The internal ID of the stage-level KPI. Populated after creation.
+                            The unique identifier of the KPI.
+                          type: string
+                        metricQuery:
+                          description: |-
+                            (Computed) The resolved NRQL metric query string synthesized by the API from the query block. Read-only.
+                            NRQL query using Metric, derived after processing event-to-metric rules. Read-only.
+                          type: string
+                        name:
+                          description: |-
+                            The display name of the KPI.
+                            Display name of the KPI.
+                          type: string
+                        query:
+                          description: |-
+                            The NRQL query definition for this KPI. See Nested  below for details.
+                            NRQL query definition for this KPI.
+                          items:
+                            properties:
+                              from:
+                                description: |-
+                                  The NRQL event type to query (e.g. Transaction, JavaScriptError).
+                                  Data source to query from (e.g., Transaction, Metric, Log).
+                                type: string
+                              select:
+                                description: |-
+                                  The aggregation to compute. See Nested  below for details.
+                                  SELECT clause defining what to aggregate.
+                                items:
+                                  properties:
+                                    aggregationType:
+                                      description: |-
+                                        The aggregation function. Valid values: AVERAGE, COUNT, HISTOGRAM, MAX, MIN, PERCENTILE, SUM, UNIQUE_COUNT.
+                                        Aggregation function: AVERAGE, COUNT, HISTOGRAM, MAX, MIN, PERCENTILE, SUM, UNIQUE_COUNT.
+                                      type: string
+                                    alias:
+                                      description: |-
+                                        A display name for the aggregated result.
+                                        Optional alias for the aggregated value.
+                                      type: string
+                                    attribute:
+                                      description: |-
+                                        The event attribute to aggregate. Required for all functions except COUNT.
+                                        Attribute name to aggregate. Required for all functions except COUNT.
+                                      type: string
+                                    threshold:
+                                      description: |-
+                                        A threshold value used by the selected aggregation function (e.g. the percentile for PERCENTILE).
+                                        Threshold used in the selected function.
+                                      type: number
+                                  type: object
+                                type: array
+                              timeWindow:
+                                description: |-
+                                  The time window over which the KPI is evaluated. Provide either custom_range or relative_range, not both. See Nested  below for details.
+                                  Time window for KPI evaluation.
+                                items:
+                                  properties:
+                                    customRange:
+                                      description: |-
+                                        A raw NRQL time expression, e.g. SINCE 3 days ago COMPARE WITH 1 day ago. Mutually exclusive with relative_range.
+                                        Raw NRQL time fragment, e.g. 'SINCE 3 days ago COMPARE WITH 1 day ago'. Mutually exclusive with relative_range.
+                                      type: string
+                                    relativeRange:
+                                      description: |-
+                                        A relative time window built from predefined durations. Mutually exclusive with custom_range. See Nested  below for details.
+                                        Relative time window. Mutually exclusive with custom_range.
+                                      items:
+                                        properties:
+                                          compareAgainst:
+                                            description: |-
+                                              An earlier window to compare the current result against (maps to NRQL COMPARE WITH). Valid values are the same as since.
+                                              The earlier window to compare against.
+                                            type: string
+                                          since:
+                                            description: |-
+                                              How far back the KPI is evaluated (maps to NRQL SINCE). Valid values: THIRTY_MINUTES, SIXTY_MINUTES, THREE_HOURS, SIX_HOURS, TWENTY_FOUR_HOURS, SEVEN_DAYS, THIRTY_DAYS.
+                                              How far back the KPI is evaluated.
+                                            type: string
+                                        type: object
+                                      type: array
+                                  type: object
+                                type: array
+                              where:
+                                description: |-
+                                  A NRQL WHERE clause to filter which events are included.
+                                  Optional WHERE clause to filter data.
+                                type: string
+                            type: object
+                          type: array
+                      type: object
+                    type: array
+                  name:
+                    description: |-
+                      The display name of the Pathpoint flow.
+                      Display name of the Pathpoint flow.
+                    type: string
+                  refreshInterval:
+                    description: |-
+                      How often the flow, stage, level, and step health statuses are refreshed. Defaults to ONE_MINUTE if not set. Valid values: ONE_MINUTE, FIVE_MINUTES, TEN_MINUTES, FIFTEEN_MINUTES, THIRTY_MINUTES.
+                      How often health statuses refresh: ONE_MINUTE, FIVE_MINUTES, TEN_MINUTES, FIFTEEN_MINUTES, THIRTY_MINUTES.
+                    type: string
+                  stages:
+                    description: |-
+                      An ordered list of stages that make up this flow. Maximum 50 stages. A flow can be created without stages and stages can be added later. See Nested  below for details.
+                      Ordered list of stages that make up this flow.
+                    items:
+                      properties:
+                        healthRollup:
+                          description: |-
+                            How this stage's health is derived from its levels. Defaults to AUTOMATIC_ROLL_UP. Valid values: ALERT_CONDITIONS, AUTOMATIC_ROLL_UP.
+                            Health rollup strategy: ALERT_CONDITIONS or AUTOMATIC_ROLL_UP.
+                          type: string
+                        id:
+                          description: |-
+                            The internal ID of the stage-level KPI. Populated after creation.
+                            Internal stage workload ID, used for updates.
+                          type: string
+                        isExcluded:
+                          description: |-
+                            When true, this stage is excluded from the flow's health calculation without being deleted. Defaults to false.
+                            When true, this stage is excluded from flow health calculation.
+                          type: boolean
+                        levels:
+                          description: |-
+                            An ordered list of levels within this stage. Maximum 50 levels. See Nested  below for details.
+                            Ordered list of levels within this stage.
+                          items:
+                            properties:
+                              id:
+                                description: |-
+                                  The internal ID of the stage-level KPI. Populated after creation.
+                                  Internal level workload ID, used for updates.
+                                type: string
+                              steps:
+                                description: |-
+                                  An ordered list of steps within this level. Maximum 50 steps. See Nested  below for details.
+                                  Ordered list of steps within this level.
+                                items:
+                                  properties:
+                                    config:
+                                      description: |-
+                                        Health evaluation thresholds for this step. See Nested  below for details.
+                                        Health evaluation configuration for this step.
+                                      items:
+                                        properties:
+                                          healthRollup:
+                                            description: |-
+                                              How this stage's health is derived from its levels. Defaults to AUTOMATIC_ROLL_UP. Valid values: ALERT_CONDITIONS, AUTOMATIC_ROLL_UP.
+                                              How step health is rolled up: BEST_STATUS_WINS or WORST_STATUS_WINS.
+                                            type: string
+                                          thresholdType:
+                                            description: |-
+                                              or-nothing rollup, require a FIXED count or PERCENTAGE of signals to be healthy before the step is considered healthy.
+                                              Whether threshold is FIXED or PERCENTAGE.
+                                            type: string
+                                          thresholdValue:
+                                            description: |-
+                                              The numeric threshold value applied against threshold_type to determine step health.
+                                              Numeric threshold value for step health evaluation.
+                                            type: number
+                                        type: object
+                                      type: array
+                                    entitySearchQuery:
+                                      description: |-
+                                        A dynamic filter that the API evaluates at each refresh to auto-discover matching signals. See Nested  below for details.
+                                        Filter query used to fetch signals for this step.
+                                      items:
+                                        properties:
+                                          isExcluded:
+                                            description: |-
+                                              When true, this step is excluded from the level's health calculation without being deleted. Defaults to false.
+                                              When true, this query is excluded from health calculation.
+                                            type: boolean
+                                          query:
+                                            description: |-
+                                              The NRQL query definition for this KPI. See Nested  below for details.
+                                              Filter query for signals, e.g. domain='NR1' AND type='APPLICATION'.
+                                            type: string
+                                        type: object
+                                      type: array
+                                    id:
+                                      description: |-
+                                        The internal ID of the stage-level KPI. Populated after creation.
+                                        Internal step workload ID, used for updates.
+                                      type: string
+                                    isExcluded:
+                                      description: |-
+                                        When true, this step is excluded from the level's health calculation without being deleted. Defaults to false.
+                                        When true, this step is excluded from level health calculation.
+                                      type: boolean
+                                    link:
+                                      description: |-
+                                        A URL to an external resource associated with this step.
+                                        Optional URL to an external resource.
+                                      type: string
+                                    name:
+                                      description: |-
+                                        The display name of the step.
+                                        Display name of the step.
+                                      type: string
+                                    scopedAccounts:
+                                      description: |-
+                                        A list of account IDs to restrict this step's signal search to. Useful in multi-account setups to prevent signals from unrelated accounts being included.
+                                        Account IDs whose data is scoped to this step.
+                                      items:
+                                        type: number
+                                      type: array
+                                    signals:
+                                      description: |-
+                                        Explicitly pinned signals for this step. See Nested  below for details.
+                                        Entity signals associated with this step.
+                                      items:
+                                        properties:
+                                          guid:
+                                            description: |-
+                                              The entity GUID of the signal to attach.
+                                              Entity GUID of the signal.
+                                            type: string
+                                          isExcluded:
+                                            description: |-
+                                              When true, this step is excluded from the level's health calculation without being deleted. Defaults to false.
+                                              When true, this signal is excluded from step health calculation.
+                                            type: boolean
+                                          name:
+                                            description: |-
+                                              The display name of the step.
+                                              Display name of the signal.
+                                            type: string
+                                          type:
+                                            description: |-
+                                              Whether the GUID refers to a monitored entity (ENTITY) or an alert condition (ALERT). Valid values: ENTITY, ALERT.
+                                              Whether this GUID belongs to an entity or an alert condition: ENTITY or ALERT.
+                                            type: string
+                                        type: object
+                                      type: array
+                                  type: object
+                                type: array
+                            type: object
+                          type: array
+                        link:
+                          description: |-
+                            A URL to an external resource (e.g. runbook, wiki page) associated with this stage.
+                            Optional URL to an external resource.
+                          type: string
+                        name:
+                          description: |-
+                            The display name of the stage.
+                            Display name of the stage.
+                          type: string
+                        related:
+                          description: |-
+                            Controls the stage's visual shape and position in the sequential chain. See Nested  below for details.
+                            Relationship role of this stage within the flow.
+                          items:
+                            properties:
+                              source:
+                                description: |-
+                                  When true, this stage has an incoming connection from the preceding stage. Defaults to false.
+                                  When true, this stage acts as a source to other stages.
+                                type: boolean
+                              target:
+                                description: |-
+                                  When true, this stage has an outgoing connection to the following stage. Defaults to false.
+                                  When true, this stage acts as a target to other stages.
+                                type: boolean
+                            type: object
+                          type: array
+                        stageKpis:
+                          description: |-
+                            KPIs scoped to this stage only. Uses the same schema as the top-level kpis blocks.
+                            KPIs tracked at the stage level.
+                          items:
+                            properties:
+                              accountId:
+                                description: |-
+                                  The account whose data this KPI queries. Defaults to the flow's account ID.
+                                  Account ID this KPI belongs to. Defaults to the flow's account_id.
+                                type: number
+                              category:
+                                description: |-
+                                  A label used to group related KPIs (e.g. Revenue, Reliability).
+                                  Optional category to group KPIs.
+                                type: string
+                              description:
+                                description: |-
+                                  A short description explaining what the KPI measures.
+                                  Optional description.
+                                type: string
+                              id:
+                                description: |-
+                                  The internal ID of the stage-level KPI. Populated after creation.
+                                  The unique identifier of the KPI.
+                                type: string
+                              metricQuery:
+                                description: |-
+                                  (Computed) The resolved NRQL metric query string synthesized by the API from the query block. Read-only.
+                                  NRQL query using Metric, derived after processing event-to-metric rules. Read-only.
+                                type: string
+                              name:
+                                description: |-
+                                  The display name of the step.
+                                  Display name of the KPI.
+                                type: string
+                              query:
+                                description: |-
+                                  The NRQL query definition for this KPI. See Nested  below for details.
+                                  NRQL query definition for this KPI.
+                                items:
+                                  properties:
+                                    from:
+                                      description: |-
+                                        The NRQL event type to query (e.g. Transaction, JavaScriptError).
+                                        Data source to query from (e.g., Transaction, Metric, Log).
+                                      type: string
+                                    select:
+                                      description: |-
+                                        The aggregation to compute. See Nested  below for details.
+                                        SELECT clause defining what to aggregate.
+                                      items:
+                                        properties:
+                                          aggregationType:
+                                            description: |-
+                                              The aggregation function. Valid values: AVERAGE, COUNT, HISTOGRAM, MAX, MIN, PERCENTILE, SUM, UNIQUE_COUNT.
+                                              Aggregation function: AVERAGE, COUNT, HISTOGRAM, MAX, MIN, PERCENTILE, SUM, UNIQUE_COUNT.
+                                            type: string
+                                          alias:
+                                            description: |-
+                                              A display name for the aggregated result.
+                                              Optional alias for the aggregated value.
+                                            type: string
+                                          attribute:
+                                            description: |-
+                                              The event attribute to aggregate. Required for all functions except COUNT.
+                                              Attribute name to aggregate. Required for all functions except COUNT.
+                                            type: string
+                                          threshold:
+                                            description: |-
+                                              A threshold value used by the selected aggregation function (e.g. the percentile for PERCENTILE).
+                                              Threshold used in the selected function.
+                                            type: number
+                                        type: object
+                                      type: array
+                                    timeWindow:
+                                      description: |-
+                                        The time window over which the KPI is evaluated. Provide either custom_range or relative_range, not both. See Nested  below for details.
+                                        Time window for KPI evaluation.
+                                      items:
+                                        properties:
+                                          customRange:
+                                            description: |-
+                                              A raw NRQL time expression, e.g. SINCE 3 days ago COMPARE WITH 1 day ago. Mutually exclusive with relative_range.
+                                              Raw NRQL time fragment, e.g. 'SINCE 3 days ago COMPARE WITH 1 day ago'. Mutually exclusive with relative_range.
+                                            type: string
+                                          relativeRange:
+                                            description: |-
+                                              A relative time window built from predefined durations. Mutually exclusive with custom_range. See Nested  below for details.
+                                              Relative time window. Mutually exclusive with custom_range.
+                                            items:
+                                              properties:
+                                                compareAgainst:
+                                                  description: |-
+                                                    An earlier window to compare the current result against (maps to NRQL COMPARE WITH). Valid values are the same as since.
+                                                    The earlier window to compare against.
+                                                  type: string
+                                                since:
+                                                  description: |-
+                                                    How far back the KPI is evaluated (maps to NRQL SINCE). Valid values: THIRTY_MINUTES, SIXTY_MINUTES, THREE_HOURS, SIX_HOURS, TWENTY_FOUR_HOURS, SEVEN_DAYS, THIRTY_DAYS.
+                                                    How far back the KPI is evaluated.
+                                                  type: string
+                                              type: object
+                                            type: array
+                                        type: object
+                                      type: array
+                                    where:
+                                      description: |-
+                                        A NRQL WHERE clause to filter which events are included.
+                                        Optional WHERE clause to filter data.
+                                      type: string
+                                  type: object
+                                type: array
+                            type: object
+                          type: array
+                      type: object
+                    type: array
+                  version:
+                    description: |-
+                      The last-updated epoch-millisecond timestamp used for optimistic concurrency control. This is managed automatically and must not be modified. It is persisted to state after every create/update and sent to the API on each subsequent update.
+                      Last updated timestamp, used for version control.
+                    type: string
+                type: object
+              conditions:
+                description: Conditions of the resource.
+                items:
+                  description: A Condition that may apply to a resource.
+                  properties:
+                    lastTransitionTime:
+                      description: |-
+                        LastTransitionTime is the last time this condition transitioned from one
+                        status to another.
+                      format: date-time
+                      type: string
+                    message:
+                      description: |-
+                        A Message containing details about this condition's last transition from
+                        one status to another, if any.
+                      type: string
+                    observedGeneration:
+                      description: |-
+                        ObservedGeneration represents the .metadata.generation that the condition was set based upon.
+                        For instance, if .metadata.generation is currently 12, but the .status.conditions[x].observedGeneration is 9, the condition is out of date
+                        with respect to the current state of the instance.
+                      format: int64
+                      type: integer
+                    reason:
+                      description: A Reason for this condition's last transition from
+                        one status to another.
+                      type: string
+                    status:
+                      description: Status of this condition; is it currently True,
+                        False, or Unknown?
+                      type: string
+                    type:
+                      description: |-
+                        Type of this condition. At most one of each condition type may apply to
+                        a resource at any point in time.
+                      type: string
+                  required:
+                  - lastTransitionTime
+                  - reason
+                  - status
+                  - type
+                  type: object
+                type: array
+                x-kubernetes-list-map-keys:
+                - type
+                x-kubernetes-list-type: map
+              lastHandledReconcileAt:
+                description: |-
+                  LastHandledReconcileAt holds the value of the most recent
+                  reconcile-requested-at annotation token that the controller has
+                  processed. Users can compare this to the annotation to determine
+                  whether a reconcile request has been handled.
+                type: string
+              observedGeneration:
+                description: |-
+                  ObservedGeneration is the latest metadata.generation
+                  which resulted in either a ready state, or stalled due to error
+                  it can not recover from without human intervention.
+                format: int64
+                type: integer
+            type: object
+        required:
+        - spec
+        type: object
+    served: true
+    storage: true
+    subresources:
+      status: {}

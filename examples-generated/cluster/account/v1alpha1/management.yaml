@@ -1,0 +1,11 @@
+apiVersion: account.newrelic.upbound.io/v1alpha1
+kind: Management
+metadata:
+  annotations:
+    meta.upbound.io/example-id: account/v1alpha1/management
+  labels:
+    testing.upbound.io/example-name: foo
+  name: foo
+spec:
+  forProvider:
+    name: Test Account Name

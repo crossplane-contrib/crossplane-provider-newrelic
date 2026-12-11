@@ -1,0 +1,27 @@
+apiVersion: workflow.newrelic.upbound.io/v1alpha1
+kind: Automation
+metadata:
+  annotations:
+    meta.upbound.io/example-id: workflow/v1alpha1/automation
+  labels:
+    testing.upbound.io/example-name: example-automation
+  name: example-automation
+spec:
+  forProvider:
+    name: example-workflow-automation
+    scopeId: "1234567"
+    scopeType: ACCOUNT
+    definition: |
+      name: example-workflow-automation
+      description: Example workflow automation managed by Crossplane
+      workflowInputs:
+        message:
+          type: String
+          defaultValue: "hello"
+      steps:
+        - name: log_message
+          type: action
+          action: newrelic.utils.log
+          version: 1
+          inputs:
+            message: ${{ .workflowInputs.message }}

@@ -10,29 +10,79 @@ package namespaced
 import (
 	"k8s.io/apimachinery/pkg/runtime"
 
-	v1alpha1 "github.com/crossplane-contrib/crossplane-provider-newrelic/apis/namespaced/alert/v1alpha1"
+	v1alpha1 "github.com/crossplane-contrib/crossplane-provider-newrelic/apis/namespaced/account/v1alpha1"
+	v1alpha1alert "github.com/crossplane-contrib/crossplane-provider-newrelic/apis/namespaced/alert/v1alpha1"
+	v1alpha1api "github.com/crossplane-contrib/crossplane-provider-newrelic/apis/namespaced/api/v1alpha1"
+	v1alpha1application "github.com/crossplane-contrib/crossplane-provider-newrelic/apis/namespaced/application/v1alpha1"
+	v1alpha1aws "github.com/crossplane-contrib/crossplane-provider-newrelic/apis/namespaced/aws/v1alpha1"
+	v1alpha1browser "github.com/crossplane-contrib/crossplane-provider-newrelic/apis/namespaced/browser/v1alpha1"
+	v1alpha1cardinality "github.com/crossplane-contrib/crossplane-provider-newrelic/apis/namespaced/cardinality/v1alpha1"
+	v1alpha1cloud "github.com/crossplane-contrib/crossplane-provider-newrelic/apis/namespaced/cloud/v1alpha1"
 	v1alpha1dashboard "github.com/crossplane-contrib/crossplane-provider-newrelic/apis/namespaced/dashboard/v1alpha1"
+	v1alpha1data "github.com/crossplane-contrib/crossplane-provider-newrelic/apis/namespaced/data/v1alpha1"
+	v1alpha1entity "github.com/crossplane-contrib/crossplane-provider-newrelic/apis/namespaced/entity/v1alpha1"
+	v1alpha1events "github.com/crossplane-contrib/crossplane-provider-newrelic/apis/namespaced/events/v1alpha1"
+	v1alpha1federated "github.com/crossplane-contrib/crossplane-provider-newrelic/apis/namespaced/federated/v1alpha1"
+	v1alpha1fleet "github.com/crossplane-contrib/crossplane-provider-newrelic/apis/namespaced/fleet/v1alpha1"
+	v1alpha1group "github.com/crossplane-contrib/crossplane-provider-newrelic/apis/namespaced/group/v1alpha1"
+	v1alpha1key "github.com/crossplane-contrib/crossplane-provider-newrelic/apis/namespaced/key/v1alpha1"
 	v1alpha1log "github.com/crossplane-contrib/crossplane-provider-newrelic/apis/namespaced/log/v1alpha1"
+	v1alpha1maintenance "github.com/crossplane-contrib/crossplane-provider-newrelic/apis/namespaced/maintenance/v1alpha1"
+	v1alpha1metric "github.com/crossplane-contrib/crossplane-provider-newrelic/apis/namespaced/metric/v1alpha1"
+	v1alpha1monitor "github.com/crossplane-contrib/crossplane-provider-newrelic/apis/namespaced/monitor/v1alpha1"
+	v1alpha1notebook "github.com/crossplane-contrib/crossplane-provider-newrelic/apis/namespaced/notebook/v1alpha1"
 	v1alpha1nrql "github.com/crossplane-contrib/crossplane-provider-newrelic/apis/namespaced/nrql/v1alpha1"
+	v1alpha1obfuscation "github.com/crossplane-contrib/crossplane-provider-newrelic/apis/namespaced/obfuscation/v1alpha1"
+	v1alpha1pathpoint "github.com/crossplane-contrib/crossplane-provider-newrelic/apis/namespaced/pathpoint/v1alpha1"
 	v1alpha1pipeline "github.com/crossplane-contrib/crossplane-provider-newrelic/apis/namespaced/pipeline/v1alpha1"
+	v1alpha1scorecard "github.com/crossplane-contrib/crossplane-provider-newrelic/apis/namespaced/scorecard/v1alpha1"
+	v1alpha1service "github.com/crossplane-contrib/crossplane-provider-newrelic/apis/namespaced/service/v1alpha1"
 	v1alpha1synthetics "github.com/crossplane-contrib/crossplane-provider-newrelic/apis/namespaced/synthetics/v1alpha1"
+	v1alpha1team "github.com/crossplane-contrib/crossplane-provider-newrelic/apis/namespaced/team/v1alpha1"
+	v1alpha1user "github.com/crossplane-contrib/crossplane-provider-newrelic/apis/namespaced/user/v1alpha1"
 	v1alpha1namespaced "github.com/crossplane-contrib/crossplane-provider-newrelic/apis/namespaced/v1alpha1"
 	v1beta1 "github.com/crossplane-contrib/crossplane-provider-newrelic/apis/namespaced/v1beta1"
 	v1alpha1workflow "github.com/crossplane-contrib/crossplane-provider-newrelic/apis/namespaced/workflow/v1alpha1"
+	v1alpha1workload "github.com/crossplane-contrib/crossplane-provider-newrelic/apis/namespaced/workload/v1alpha1"
 )
 
 func init() {
 	// Register the types with the Scheme so the components can map objects to GroupVersionKinds and back
 	AddToSchemes = append(AddToSchemes,
 		v1alpha1.SchemeBuilder.AddToScheme,
+		v1alpha1alert.SchemeBuilder.AddToScheme,
+		v1alpha1api.SchemeBuilder.AddToScheme,
+		v1alpha1application.SchemeBuilder.AddToScheme,
+		v1alpha1aws.SchemeBuilder.AddToScheme,
+		v1alpha1browser.SchemeBuilder.AddToScheme,
+		v1alpha1cardinality.SchemeBuilder.AddToScheme,
+		v1alpha1cloud.SchemeBuilder.AddToScheme,
 		v1alpha1dashboard.SchemeBuilder.AddToScheme,
+		v1alpha1data.SchemeBuilder.AddToScheme,
+		v1alpha1entity.SchemeBuilder.AddToScheme,
+		v1alpha1events.SchemeBuilder.AddToScheme,
+		v1alpha1federated.SchemeBuilder.AddToScheme,
+		v1alpha1fleet.SchemeBuilder.AddToScheme,
+		v1alpha1group.SchemeBuilder.AddToScheme,
+		v1alpha1key.SchemeBuilder.AddToScheme,
 		v1alpha1log.SchemeBuilder.AddToScheme,
+		v1alpha1maintenance.SchemeBuilder.AddToScheme,
+		v1alpha1metric.SchemeBuilder.AddToScheme,
+		v1alpha1monitor.SchemeBuilder.AddToScheme,
+		v1alpha1notebook.SchemeBuilder.AddToScheme,
 		v1alpha1nrql.SchemeBuilder.AddToScheme,
+		v1alpha1obfuscation.SchemeBuilder.AddToScheme,
+		v1alpha1pathpoint.SchemeBuilder.AddToScheme,
 		v1alpha1pipeline.SchemeBuilder.AddToScheme,
+		v1alpha1scorecard.SchemeBuilder.AddToScheme,
+		v1alpha1service.SchemeBuilder.AddToScheme,
 		v1alpha1synthetics.SchemeBuilder.AddToScheme,
+		v1alpha1team.SchemeBuilder.AddToScheme,
+		v1alpha1user.SchemeBuilder.AddToScheme,
 		v1alpha1namespaced.SchemeBuilder.AddToScheme,
 		v1beta1.SchemeBuilder.AddToScheme,
 		v1alpha1workflow.SchemeBuilder.AddToScheme,
+		v1alpha1workload.SchemeBuilder.AddToScheme,
 	)
 }
 

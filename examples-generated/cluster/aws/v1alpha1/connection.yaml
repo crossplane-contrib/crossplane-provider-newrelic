@@ -1,0 +1,19 @@
+apiVersion: aws.newrelic.upbound.io/v1alpha1
+kind: Connection
+metadata:
+  annotations:
+    meta.upbound.io/example-id: aws/v1alpha1/connection
+  labels:
+    testing.upbound.io/example-name: foo
+  name: foo
+spec:
+  forProvider:
+    credential:
+    - assumeRole:
+      - roleArn: arn:aws:iam::123456789012:role/newrelic-fed-logs-ingest
+    description: AWS Connection wrapping the role
+    enabled: true
+    name: test-aws-connection
+    region: us-east-1
+    scopeId: YOUR_ORG_ID_HERE
+    scopeType: ORGANIZATION

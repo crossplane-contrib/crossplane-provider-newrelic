@@ -1,0 +1,12 @@
+apiVersion: nrql.newrelic.upbound.io/v1alpha1
+kind: Macro
+metadata:
+  annotations:
+    meta.upbound.io/example-id: nrql/v1alpha1/macro
+  labels:
+    testing.upbound.io/example-name: production_filter
+  name: production-filter
+spec:
+  forProvider:
+    expression: environment = 'production' AND appName NOT LIKE '%test%'
+    name: filterProductionTraffic

@@ -1,0 +1,22 @@
+apiVersion: maintenance.newrelic.upbound.io/v1alpha1
+kind: Window
+metadata:
+  annotations:
+    meta.upbound.io/example-id: maintenance/v1alpha1/window
+  labels:
+    testing.upbound.io/example-name: foo
+  name: foo
+spec:
+  forProvider:
+    affectedEntities:
+    - MXxBUE18QVBQTElDQVRJT058MQ
+    affectedEntityType: SERVICE_LEVEL
+    description: Excludes a single planned maintenance event from SLI calculations.
+    duration: PT2H
+    name: One-time patching window
+    rrule: FREQ=WEEKLY;BYDAY=MO,WE,FR
+    scope:
+    - id: 12345678
+      type: ACCOUNT
+    startTime: 2026-12-01T22:00:00
+    timezone: America/Los_Angeles

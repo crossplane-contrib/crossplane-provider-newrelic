@@ -1,0 +1,21 @@
+apiVersion: cloud.newrelic.upbound.io/v1alpha1
+kind: OciLinkAccount
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cloud/v1alpha1/ocilinkaccount
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    accountId: 1234567
+    compartmentOcid: ocid1.compartment.oc1..bbbbbbbbexample
+    name: my-oci-link
+    ociClientId: aaaaaaaa-bbbb-cccc-dddd-eeeeeeeeeeee
+    ociClientSecretSecretRef:
+      key: example-key
+      name: example-secret
+      namespace: upbound-system
+    ociDomainUrl: https://idcs-1234567890abcdef.identity.oraclecloud.com
+    ociHomeRegion: us-ashburn-1
+    tenantId: ocid1.tenancy.oc1..aaaaaaaaexample

@@ -1,0 +1,99 @@
+apiVersion: alert.newrelic.m.upbound.io/v1alpha1
+kind: CompoundCondition
+metadata:
+  annotations:
+    meta.upbound.io/example-id: alert/v1alpha1/compoundcondition
+  labels:
+    testing.upbound.io/example-name: critical_service_health
+  name: critical-service-health
+  namespace: upbound-system
+spec:
+  forProvider:
+    componentConditions:
+    - alias: A
+      idSelector:
+        matchLabels:
+          testing.upbound.io/example-name: high_response_time
+    - alias: B
+      idSelector:
+        matchLabels:
+          testing.upbound.io/example-name: high_error_rate
+    enabled: true
+    facetMatchingBehavior: FACETS_IGNORED
+    name: Critical Service Health
+    policyIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example
+    runbookUrl: https://example.com/runbooks/critical-health
+    thresholdDuration: 120
+    triggerExpression: A AND B
+
+---
+
+apiVersion: alert.newrelic.m.upbound.io/v1alpha1
+kind: Policy
+metadata:
+  annotations:
+    meta.upbound.io/example-id: alert/v1alpha1/compoundcondition
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+  namespace: upbound-system
+spec:
+  forProvider:
+    name: my-policy
+
+---
+
+apiVersion: nrql.newrelic.m.upbound.io/v1alpha1
+kind: AlertCondition
+metadata:
+  annotations:
+    meta.upbound.io/example-id: alert/v1alpha1/compoundcondition
+  labels:
+    testing.upbound.io/example-name: high_error_rate
+  name: high-error-rate
+  namespace: upbound-system
+spec:
+  forProvider:
+    critical:
+    - operator: above
+      threshold: 5
+      thresholdDuration: 300
+      thresholdOccurrences: all
+    enabled: true
+    name: High Error Rate
+    nrql:
+    - query: SELECT percentage(count(*), WHERE error IS true) FROM Transaction WHERE
+        appName = 'MyApp'
+    policyIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example
+    violationTimeLimitSeconds: 3600
+
+---
+
+apiVersion: nrql.newrelic.m.upbound.io/v1alpha1
+kind: AlertCondition
+metadata:
+  annotations:
+    meta.upbound.io/example-id: alert/v1alpha1/compoundcondition
+  labels:
+    testing.upbound.io/example-name: high_response_time
+  name: high-response-time
+  namespace: upbound-system
+spec:
+  forProvider:
+    critical:
+    - operator: above
+      threshold: 5
+      thresholdDuration: 300
+      thresholdOccurrences: all
+    enabled: true
+    name: High Response Time
+    nrql:
+    - query: SELECT average(duration) FROM Transaction WHERE appName = 'MyApp'
+    policyIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: example
+    violationTimeLimitSeconds: 3600

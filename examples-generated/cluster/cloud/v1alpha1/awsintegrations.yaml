@@ -1,0 +1,90 @@
+apiVersion: cloud.newrelic.upbound.io/v1alpha1
+kind: AwsIntegrations
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cloud/v1alpha1/awsintegrations
+  labels:
+    testing.upbound.io/example-name: bar
+  name: bar
+spec:
+  forProvider:
+    apiGateway:
+    - awsRegions:
+      - us-east-1
+      metricsPollingInterval: 300
+      stagePrefixes:
+      - stage prefix
+      tagKey: tag key
+      tagValue: tag value
+    cloudfront:
+    - fetchLambdasAtEdge: true
+      fetchTags: true
+      metricsPollingInterval: 300
+      tagKey: tag key
+      tagValue: tag value
+    cloudtrail:
+    - awsRegions:
+      - us-east-1
+      - us-east-2
+      metricsPollingInterval: 300
+    ec2:
+    - awsRegions:
+      - us-east-1
+      duplicateEc2Tags: true
+      fetchIpAddresses: true
+      metricsPollingInterval: 300
+      tagKey: tag key
+      tagValue: tag value
+    elasticsearch:
+    - awsRegions:
+      - us-east-1
+      fetchNodes: true
+      metricsPollingInterval: 300
+      tagKey: tag key
+      tagValue: tag value
+    kinesis:
+    - awsRegions:
+      - us-east-1
+      fetchShards: true
+      fetchTags: true
+      metricsPollingInterval: 900
+      tagKey: tag key
+      tagValue: tag value
+    linkedAccountIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: foo
+    sqs:
+    - awsRegions:
+      - us-east-1
+      fetchExtendedInventory: true
+      fetchTags: true
+      metricsPollingInterval: 300
+      queuePrefixes:
+      - queue prefix
+      tagKey: tag key
+      tagValue: tag value
+    vpc:
+    - awsRegions:
+      - us-east-1
+      - us-east-2
+      fetchNatGateway: true
+      fetchVpn: false
+      metricsPollingInterval: 900
+      tagKey: tag key
+      tagValue: tag value
+
+---
+
+apiVersion: cloud.newrelic.upbound.io/v1alpha1
+kind: AwsLinkAccount
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cloud/v1alpha1/awsintegrations
+  labels:
+    testing.upbound.io/example-name: foo
+  name: foo
+spec:
+  forProvider:
+    arn: ${aws_iam_role.newrelic_aws_role.arn}
+    metricCollectionMode: PULL
+    name: foo

@@ -1,0 +1,30 @@
+apiVersion: team.newrelic.m.upbound.io/v1alpha1
+kind: OrganizationSettings
+metadata:
+  annotations:
+    meta.upbound.io/example-id: team/v1alpha1/organizationsettings
+  labels:
+    testing.upbound.io/example-name: org
+  name: org
+  namespace: upbound-system
+spec:
+  forProvider:
+    discoveryEnabled: true
+    discoveryTagKeys:
+    - team
+    - teamId
+    hierarchyLevels:
+    - id: ${data.newrelic_teams_hierarchy_levels.all.levels[0].id}
+      name: Division
+    - id: ${data.newrelic_teams_hierarchy_levels.all.levels[1].id}
+      name: Squad
+    syncGroupRules:
+    - conditions:
+      - type: STARTS_WITH
+        value: team-
+    - conditions:
+      - type: CONTAINS
+        value: -engineering-
+      - type: ENDS_WITH
+        value: -prod
+    syncGroupsEnabled: true

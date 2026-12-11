@@ -1,0 +1,53 @@
+apiVersion: scorecard.newrelic.upbound.io/v1alpha1
+kind: Scorecard
+metadata:
+  annotations:
+    meta.upbound.io/example-id: scorecard/v1alpha1/scorecard
+  labels:
+    testing.upbound.io/example-name: engineering
+  name: engineering
+spec:
+  forProvider:
+    description: Tracks key observability standards across all APM services
+    name: Engineering Quality
+    progressLevels:
+    - description: Score below 60%
+      hexColorCode: '#FF4444'
+      id: red
+      name: Needs Work
+    - description: Score 60–80%
+      hexColorCode: '#FFAA00'
+      id: amber
+      name: Improving
+    - description: Score above 80%
+      hexColorCode: '#00CC44'
+      id: green
+      name: Healthy
+    ruleIdsRefs:
+    - name: alert_coverage
+    tags:
+    - key: team
+      values:
+      - platform
+
+---
+
+apiVersion: scorecard.newrelic.upbound.io/v1alpha1
+kind: Rule
+metadata:
+  annotations:
+    meta.upbound.io/example-id: scorecard/v1alpha1/scorecard
+  labels:
+    testing.upbound.io/example-name: alert_coverage
+  name: alert-coverage
+spec:
+  forProvider:
+    enabled: true
+    name: APM alert coverage
+    nrqlEngine:
+    - accounts:
+      - ${var.account_id}
+      query: SELECT if(latest(alertSeverity) != 'NOT_CONFIGURED', 1, 0) AS 'score'
+        FROM Entity WHERE type = 'APM-APPLICATION' FACET id LIMIT MAX SINCE 1 day
+        ago
+    runInterval: 1440

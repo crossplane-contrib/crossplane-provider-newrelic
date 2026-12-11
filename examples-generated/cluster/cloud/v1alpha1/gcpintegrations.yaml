@@ -1,0 +1,82 @@
+apiVersion: cloud.newrelic.upbound.io/v1alpha1
+kind: GCPIntegrations
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cloud/v1alpha1/gcpintegrations
+  labels:
+    testing.upbound.io/example-name: foo1
+  name: foo1
+spec:
+  forProvider:
+    appEngine:
+    - metricsPollingInterval: 300
+    bigQuery:
+    - fetchTags: true
+      metricsPollingInterval: 300
+    bigTable:
+    - metricsPollingInterval: 300
+    composer:
+    - metricsPollingInterval: 300
+    dataFlow:
+    - metricsPollingInterval: 300
+    dataProc:
+    - metricsPollingInterval: 300
+    dataStore:
+    - metricsPollingInterval: 300
+    fireBaseDatabase:
+    - metricsPollingInterval: 300
+    fireBaseHosting:
+    - metricsPollingInterval: 300
+    fireBaseStorage:
+    - metricsPollingInterval: 300
+    fireStore:
+    - metricsPollingInterval: 300
+    functions:
+    - metricsPollingInterval: 300
+    interconnect:
+    - metricsPollingInterval: 300
+    kubernetes:
+    - metricsPollingInterval: 300
+    linkedAccountIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: foo
+    loadBalancing:
+    - metricsPollingInterval: 300
+    memCache:
+    - metricsPollingInterval: 300
+    pubSub:
+    - fetchTags: true
+      metricsPollingInterval: 300
+    redis:
+    - metricsPollingInterval: 300
+    router:
+    - metricsPollingInterval: 300
+    run:
+    - metricsPollingInterval: 300
+    spanner:
+    - fetchTags: true
+      metricsPollingInterval: 300
+    sql:
+    - metricsPollingInterval: 300
+    storage:
+    - fetchTags: true
+      metricsPollingInterval: 300
+    virtualMachines:
+    - metricsPollingInterval: 300
+    vpcAccess:
+    - metricsPollingInterval: 300
+
+---
+
+apiVersion: cloud.newrelic.upbound.io/v1alpha1
+kind: GCPLinkAccount
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cloud/v1alpha1/gcpintegrations
+  labels:
+    testing.upbound.io/example-name: foo
+  name: foo
+spec:
+  forProvider:
+    name: example
+    projectId: <Your GCP project ID>

@@ -19,4 +19,8 @@ func Configure(p *config.Provider) {
 		//	Type: "github.com/upbound/provider-newrelic/apis/dashboard/v1alpha1.Dashboard",
 		//}
 	})
+
+	p.AddResourceConfigurator("newrelic_one_dashboard_raw", func(r *config.Resource) {
+		r.ShortGroup = "dashboard"
+	})
 }

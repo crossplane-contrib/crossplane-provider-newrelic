@@ -120,7 +120,7 @@ type MonitorInitParameters struct {
 
 	// The tags that will be associated with the monitor. See Nested tag blocks below for details.
 	// The tags that will be associated with the monitor
-	Tag []TagInitParameters `json:"tag,omitempty" tf:"tag,omitempty"`
+	Tag []MonitorTagInitParameters `json:"tag,omitempty" tf:"tag,omitempty"`
 
 	// Categorize redirects during a monitor job as a failure.
 	// Fail the monitor check if redirected.
@@ -229,7 +229,7 @@ type MonitorObservation struct {
 
 	// The tags that will be associated with the monitor. See Nested tag blocks below for details.
 	// The tags that will be associated with the monitor
-	Tag []TagObservation `json:"tag,omitempty" tf:"tag,omitempty"`
+	Tag []MonitorTagObservation `json:"tag,omitempty" tf:"tag,omitempty"`
 
 	// Categorize redirects during a monitor job as a failure.
 	// Fail the monitor check if redirected.
@@ -344,7 +344,7 @@ type MonitorParameters struct {
 	// The tags that will be associated with the monitor. See Nested tag blocks below for details.
 	// The tags that will be associated with the monitor
 	// +kubebuilder:validation:Optional
-	Tag []TagParameters `json:"tag,omitempty" tf:"tag,omitempty"`
+	Tag []MonitorTagParameters `json:"tag,omitempty" tf:"tag,omitempty"`
 
 	// Categorize redirects during a monitor job as a failure.
 	// Fail the monitor check if redirected.
@@ -376,7 +376,7 @@ type MonitorParameters struct {
 	VerifySSL *bool `json:"verifySsl,omitempty" tf:"verify_ssl,omitempty"`
 }
 
-type TagInitParameters struct {
+type MonitorTagInitParameters struct {
 
 	// Name of the tag key.
 	// Name of the tag key
@@ -387,7 +387,7 @@ type TagInitParameters struct {
 	Values []*string `json:"values,omitempty" tf:"values,omitempty"`
 }
 
-type TagObservation struct {
+type MonitorTagObservation struct {
 
 	// Name of the tag key.
 	// Name of the tag key
@@ -398,7 +398,7 @@ type TagObservation struct {
 	Values []*string `json:"values,omitempty" tf:"values,omitempty"`
 }
 
-type TagParameters struct {
+type MonitorTagParameters struct {
 
 	// Name of the tag key.
 	// Name of the tag key

@@ -1,0 +1,17 @@
+apiVersion: fleet.newrelic.upbound.io/v1alpha1
+kind: Fleet
+metadata:
+  annotations:
+    meta.upbound.io/example-id: fleet/v1alpha1/fleet
+  labels:
+    testing.upbound.io/example-name: linux_hosts
+  name: linux-hosts
+spec:
+  forProvider:
+    description: Fleet for managing Linux production hosts
+    managedEntityType: HOST
+    name: Production Linux Hosts
+    operatingSystem: LINUX
+    tags:
+    - environment:production
+    - team:platform,ops

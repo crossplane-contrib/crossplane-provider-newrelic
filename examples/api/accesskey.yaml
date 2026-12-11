@@ -1,0 +1,18 @@
+apiVersion: api.newrelic.upbound.io/v1alpha1
+kind: AccessKey
+metadata:
+  annotations:
+    meta.upbound.io/example-id: api/v1alpha1/accesskey
+  labels:
+    testing.upbound.io/example-name: example-access-key
+  name: example-access-key
+spec:
+  forProvider:
+    accountId: 1234567
+    ingestType: LICENSE
+    keyType: INGEST
+    name: example-ingest-key
+    notes: Managed by Crossplane
+  writeConnectionSecretToRef:
+    name: example-access-key-secret
+    namespace: crossplane-system

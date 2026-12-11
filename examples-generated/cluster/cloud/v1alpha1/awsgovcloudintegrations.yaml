@@ -1,0 +1,138 @@
+apiVersion: cloud.newrelic.upbound.io/v1alpha1
+kind: AwsGovcloudIntegrations
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cloud/v1alpha1/awsgovcloudintegrations
+  labels:
+    testing.upbound.io/example-name: foo
+  name: foo
+spec:
+  forProvider:
+    accountId: 3806526
+    alb:
+    - awsRegions:
+      - us-east-1
+      fetchExtendedInventory: true
+      fetchTags: true
+      loadBalancerPrefixes:
+      - ""
+      metricsPollingInterval: 1000
+      tagKey: ""
+      tagValue: ""
+    apiGateway:
+    - awsRegions:
+      - ""
+      metricsPollingInterval: 1000
+      stagePrefixes:
+      - ""
+      tagKey: ""
+      tagValue: ""
+    autoScaling:
+    - awsRegions:
+      - ""
+      metricsPollingInterval: 1000
+    awsDirectConnect:
+    - awsRegions:
+      - ""
+      metricsPollingInterval: 1000
+    awsStates:
+    - awsRegions:
+      - ""
+      metricsPollingInterval: 1000
+    cloudtrail:
+    - awsRegions:
+      - ""
+      metricsPollingInterval: 1000
+    dynamoDb:
+    - awsRegions:
+      - ""
+      fetchExtendedInventory: true
+      fetchTags: true
+      metricsPollingInterval: 1000
+      tagKey: ""
+      tagValue: ""
+    ebs:
+    - awsRegions:
+      - ""
+      fetchExtendedInventory: true
+      metricsPollingInterval: 1000
+      tagKey: ""
+      tagValue: ""
+    ec2:
+    - awsRegions:
+      - ""
+      fetchIpAddresses: true
+      metricsPollingInterval: 1000
+      tagKey: ""
+      tagValue: ""
+    elasticSearch:
+    - awsRegions:
+      - ""
+      fetchNodes: true
+      metricsPollingInterval: 1000
+      tagKey: ""
+      tagValue: ""
+    elb:
+    - awsRegions:
+      - ""
+      fetchExtendedInventory: true
+      fetchTags: true
+      metricsPollingInterval: 1000
+    emr:
+    - awsRegions:
+      - ""
+      fetchTags: true
+      metricsPollingInterval: 1000
+      tagKey: ""
+      tagValue: ""
+    iam:
+    - metricsPollingInterval: 1000
+      tagKey: ""
+      tagValue: ""
+    lambda:
+    - awsRegions:
+      - ""
+      fetchTags: true
+      metricsPollingInterval: 1000
+      tagKey: ""
+      tagValue: ""
+    linkedAccountIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: account
+    rds:
+    - awsRegions:
+      - ""
+      fetchTags: true
+      metricsPollingInterval: 1000
+      tagKey: ""
+      tagValue: ""
+    redShift:
+    - awsRegions:
+      - ""
+      metricsPollingInterval: 1000
+      tagKey: ""
+      tagValue: ""
+    route53:
+    - fetchExtendedInventory: true
+      metricsPollingInterval: 1000
+    s3:
+    - fetchExtendedInventory: true
+      fetchTags: true
+      metricsPollingInterval: 1000
+      tagKey: ""
+      tagValue: ""
+    sns:
+    - awsRegions:
+      - ""
+      fetchExtendedInventory: true
+      metricsPollingInterval: 1000
+    sqs:
+    - awsRegions:
+      - ""
+      fetchExtendedInventory: true
+      fetchTags: true
+      metricsPollingInterval: 1000
+      queuePrefixes:
+      - ""
+      tagKey: ""
+      tagValue: ""

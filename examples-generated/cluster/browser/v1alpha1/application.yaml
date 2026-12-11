@@ -1,0 +1,14 @@
+apiVersion: browser.newrelic.upbound.io/v1alpha1
+kind: Application
+metadata:
+  annotations:
+    meta.upbound.io/example-id: browser/v1alpha1/application
+  labels:
+    testing.upbound.io/example-name: foo
+  name: foo
+spec:
+  forProvider:
+    cookiesEnabled: true
+    distributedTracingEnabled: true
+    loaderType: SPA
+    name: example-browser-app

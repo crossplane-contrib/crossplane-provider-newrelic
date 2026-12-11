@@ -1,0 +1,41 @@
+apiVersion: fleet.newrelic.m.upbound.io/v1alpha1
+kind: Deployment
+metadata:
+  annotations:
+    meta.upbound.io/example-id: fleet/v1alpha1/deployment
+  labels:
+    testing.upbound.io/example-name: infra
+  name: infra
+  namespace: upbound-system
+spec:
+  forProvider:
+    agent:
+    - agentType: NRInfra
+      configurationVersionId: ${newrelic_fleet_configuration.infra_cfg.latest_version_entity_id}
+      version: 1.58.0
+    description: Deploys NRInfra v1.58.0 with the production config
+    fleetIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: prod
+    name: Production Infra Deployment
+
+---
+
+apiVersion: fleet.newrelic.m.upbound.io/v1alpha1
+kind: Configuration
+metadata:
+  annotations:
+    meta.upbound.io/example-id: fleet/v1alpha1/deployment
+  labels:
+    testing.upbound.io/example-name: infra_cfg
+  name: infra-cfg
+  namespace: upbound-system
+spec:
+  forProvider:
+    agentType: NRInfra
+    configurationContent: |
+      log:
+        level: info
+    managedEntityType: HOST
+    name: Production Infra Config
+    operatingSystem: LINUX

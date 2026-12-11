@@ -1,0 +1,13 @@
+apiVersion: synthetics.newrelic.m.upbound.io/v1alpha1
+kind: PrivateLocation
+metadata:
+  annotations:
+    meta.upbound.io/example-id: synthetics/v1alpha1/privatelocation
+  labels:
+    testing.upbound.io/example-name: location
+  name: location
+  namespace: upbound-system
+spec:
+  forProvider:
+    description: The private location description
+    name: The name of the private location

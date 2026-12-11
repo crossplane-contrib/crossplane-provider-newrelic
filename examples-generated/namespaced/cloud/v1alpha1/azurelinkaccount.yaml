@@ -1,0 +1,25 @@
+apiVersion: cloud.newrelic.m.upbound.io/v1alpha1
+kind: AzureLinkAccount
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cloud/v1alpha1/azurelinkaccount
+  labels:
+    testing.upbound.io/example-name: foo
+  name: foo
+  namespace: upbound-system
+spec:
+  forProvider:
+    accountId: The New Relic account ID where you want to link the Azure account
+    applicationIdSecretRef:
+      key: example-key
+      name: example-secret
+    clientSecretSecretRef:
+      key: example-key
+      name: example-secret
+    name: Name of the linked account
+    subscriptionIdSecretRef:
+      key: example-key
+      name: example-secret
+    tenantIdSecretRef:
+      key: example-key
+      name: example-secret

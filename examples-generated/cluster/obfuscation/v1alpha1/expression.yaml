@@ -1,0 +1,14 @@
+apiVersion: obfuscation.newrelic.upbound.io/v1alpha1
+kind: Expression
+metadata:
+  annotations:
+    meta.upbound.io/example-id: obfuscation/v1alpha1/expression
+  labels:
+    testing.upbound.io/example-name: foo
+  name: foo
+spec:
+  forProvider:
+    accountId: 12345
+    description: The description
+    name: OExp
+    regex: (regex.*)

@@ -1,0 +1,22 @@
+apiVersion: synthetics.newrelic.upbound.io/v1alpha1
+kind: BrokenLinksMonitor
+metadata:
+  annotations:
+    meta.upbound.io/example-id: synthetics/v1alpha1/brokenlinksmonitor
+  labels:
+    testing.upbound.io/example-name: foo
+  name: foo
+spec:
+  forProvider:
+    locationsPublic:
+    - AP_SOUTH_1
+    name: Sample Broken Links Monitor
+    period: EVERY_6_HOURS
+    runtimeType: NODE_API
+    runtimeTypeVersion: 22.20.0
+    status: ENABLED
+    tag:
+    - key: some_key
+      values:
+      - some_value
+    uri: https://www.one.example.com

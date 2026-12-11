@@ -1,0 +1,74 @@
+apiVersion: dashboard.newrelic.upbound.io/v1alpha1
+kind: DashboardRaw
+metadata:
+  annotations:
+    meta.upbound.io/example-id: dashboard/v1alpha1/dashboardraw
+  labels:
+    testing.upbound.io/example-name: exampledash
+  name: exampledash
+spec:
+  forProvider:
+    name: New Relic Terraform Example
+    page:
+    - name: Page Name
+      widget:
+      - column: 1
+        configuration: |2
+                {
+                  "legend": {
+                    "enabled": false
+                  },
+                  "nrqlQueries": [
+                    {
+                      "accountId": ` + accountID + `,
+                      "query": "SELECT average(loadAverageOneMinute), average(loadAverageFiveMinute), average(loadAverageFifteenMinute) from SystemSample SINCE 60 minutes ago    TIMESERIES"
+                    }
+                  ],
+                  "yAxisLeft": {
+                    "max": 100,
+                    "min": 50,
+                    "zero": false
+                  }
+                }
+        height: 1
+        row: 1
+        title: Custom widget
+        visualizationId: viz.custom
+        width: 1
+      - column: 2
+        configuration: |2
+                {
+                  "nrqlQueries": [
+                    {
+                      "accountId": ` + accountID + `,
+                      "query": "SELECT average(cpuPercent) FROM SystemSample since 3 hours ago facet hostname limit 400"
+                    }
+                  ]
+                }
+        height: 1
+        row: 1
+        title: Server CPU
+        visualizationId: viz.testing
+        width: 1
+      - column: 3
+        configuration: |-
+          ${jsonencode(
+                {
+                  "facet": {
+                    "showOtherSeries": false
+                  },
+                  "nrqlQueries": [
+                    {
+                      "accountId": local.accountID,
+                      "query": "SELECT average(cpuPercent) FROM SystemSample since 3 hours ago facet hostname limit 400"
+                    }
+                  ]
+                }
+                )}
+        height: 1
+        linkedEntityGuids:
+        - MzI5ODAxNnxWSVp8REFTSEJPQVJEfDI2MTcxNDc
+        row: 1
+        title: Docker Server CPU
+        visualizationId: viz.bar
+        width: 1

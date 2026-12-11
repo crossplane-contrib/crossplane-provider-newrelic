@@ -1,0 +1,15 @@
+apiVersion: user.newrelic.m.upbound.io/v1alpha1
+kind: User
+metadata:
+  annotations:
+    meta.upbound.io/example-id: user/v1alpha1/user
+  labels:
+    testing.upbound.io/example-name: foo
+  name: foo
+  namespace: upbound-system
+spec:
+  forProvider:
+    authenticationDomainId: ${data.newrelic_authentication_domain.foo.id}
+    emailId: test_user@test.com
+    name: Test New User
+    userType: CORE_USER_TIER

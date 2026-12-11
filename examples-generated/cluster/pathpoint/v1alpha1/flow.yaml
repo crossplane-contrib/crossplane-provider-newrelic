@@ -1,0 +1,61 @@
+apiVersion: pathpoint.newrelic.upbound.io/v1alpha1
+kind: Flow
+metadata:
+  annotations:
+    meta.upbound.io/example-id: pathpoint/v1alpha1/flow
+  labels:
+    testing.upbound.io/example-name: checkout
+  name: checkout
+spec:
+  forProvider:
+    accountId: 1234
+    description: End-to-end checkout pipeline
+    kpis:
+    - category: Revenue
+      description: Percentage of orders completed successfully
+      name: Order Success Rate
+      query:
+      - from: Transaction
+        select:
+        - aggregationType: COUNT
+          alias: orders
+        where: name='checkout'
+    name: Checkout Flow
+    refreshInterval: ONE_MINUTE
+    stages:
+    - healthRollup: ALERT_CONDITIONS
+      levels:
+      - steps:
+        - entitySearchQuery:
+          - query: accountId=123 AND domain='APM' AND name='OrderService'
+          name: Order Service
+      link: https://runbooks.example.com/checkout/revenue
+      name: Revenue
+      related:
+      - source: false
+        target: true
+      stageKpis:
+      - category: Reliability
+        name: Payment Errors
+        query:
+        - from: TransactionError
+          select:
+          - aggregationType: COUNT
+            alias: errors
+    - levels:
+      - steps:
+        - entitySearchQuery:
+          - query: accountId=1234 AND domain='BROWSER' AND name='Login'
+          name: Login Page
+          signals:
+          - guid: GUID1
+            name: Cart Service
+            type: ENTITY
+          - guid: GUID2
+            name: Checkout Error Rate
+            type: ALERT
+      link: https://runbooks.example.com/checkout/frontend
+      name: Frontend
+      related:
+      - source: true
+        target: false

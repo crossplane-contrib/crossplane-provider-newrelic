@@ -1,0 +1,41 @@
+apiVersion: cloud.newrelic.m.upbound.io/v1alpha1
+kind: AwsEuSovereignIntegrations
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cloud/v1alpha1/awseusovereignintegrations
+  labels:
+    testing.upbound.io/example-name: bar
+  name: bar
+  namespace: upbound-system
+spec:
+  forProvider:
+    billing:
+    - metricsPollingInterval: 3600
+    cloudtrail:
+    - awsRegions:
+      - eusc-de-east-1
+      metricsPollingInterval: 300
+    linkedAccountIdSelector:
+      matchLabels:
+        testing.upbound.io/example-name: foo
+    xRay:
+    - awsRegions:
+      - eusc-de-east-1
+      metricsPollingInterval: 300
+
+---
+
+apiVersion: cloud.newrelic.m.upbound.io/v1alpha1
+kind: AwsEuSovereignLinkAccount
+metadata:
+  annotations:
+    meta.upbound.io/example-id: cloud/v1alpha1/awseusovereignintegrations
+  labels:
+    testing.upbound.io/example-name: foo
+  name: foo
+  namespace: upbound-system
+spec:
+  forProvider:
+    arn: arn:aws-eusc:iam::123456789012:role/NewRelicInfrastructure-Integrations
+    metricCollectionMode: PULL
+    name: my-eu-sovereign-account

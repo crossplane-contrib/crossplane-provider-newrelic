@@ -1,0 +1,417 @@
+---
+apiVersion: apiextensions.k8s.io/v1
+kind: CustomResourceDefinition
+metadata:
+  annotations:
+    controller-gen.kubebuilder.io/version: v0.20.1
+  name: configurations.fleet.newrelic.upbound.io
+spec:
+  group: fleet.newrelic.upbound.io
+  names:
+    categories:
+    - crossplane
+    - managed
+    - newrelic
+    kind: Configuration
+    listKind: ConfigurationList
+    plural: configurations
+    singular: configuration
+  scope: Cluster
+  versions:
+  - additionalPrinterColumns:
+    - jsonPath: .status.conditions[?(@.type=='Synced')].status
+      name: SYNCED
+      type: string
+    - jsonPath: .status.conditions[?(@.type=='Ready')].status
+      name: READY
+      type: string
+    - jsonPath: .metadata.annotations.crossplane\.io/external-name
+      name: EXTERNAL-NAME
+      type: string
+    - jsonPath: .metadata.creationTimestamp
+      name: AGE
+      type: date
+    name: v1alpha1
+    schema:
+      openAPIV3Schema:
+        description: Configuration is the Schema for the Configurations API. Create
+          and manage New Relic fleet configurations for centralized agent management.
+        properties:
+          apiVersion:
+            description: |-
+              APIVersion defines the versioned schema of this representation of an object.
+              Servers should convert recognized schemas to the latest internal value, and
+              may reject unrecognized values.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#resources
+            type: string
+          kind:
+            description: |-
+              Kind is a string value representing the REST resource this object represents.
+              Servers may infer this from the endpoint the client submits requests to.
+              Cannot be updated.
+              In CamelCase.
+              More info: https://git.k8s.io/community/contributors/devel/sig-architecture/api-conventions.md#types-kinds
+            type: string
+          metadata:
+            type: object
+          spec:
+            description: ConfigurationSpec defines the desired state of Configuration
+            properties:
+              deletionPolicy:
+                default: Delete
+                description: |-
+                  DeletionPolicy specifies what will happen to the underlying external
+                  when this managed resource is deleted - either "Delete" or "Orphan" the
+                  external resource.
+                  This field is planned to be deprecated in favor of the ManagementPolicies
+                  field in a future release. Currently, both could be set independently and
+                  non-default values would be honored if the feature flag is enabled.
+                  See the design doc for more information: https://github.com/crossplane/crossplane/blob/499895a25d1a1a0ba1604944ef98ac7a1a71f197/design/design-doc-observe-only-resources.md?plain=1#L223
+                enum:
+                - Orphan
+                - Delete
+                type: string
+              forProvider:
+                properties:
+                  agentType:
+                    description: |-
+                      The type of agent this configuration is for. Valid values: NRInfra, NRDOT, FluentBit, NRPrometheusAgent. Cannot be changed after creation.
+                      The type of agent this configuration is for. Allowed values: NRInfra, NRDOT, FluentBit, NRPrometheusAgent.
+                    type: string
+                  configurationContent:
+                    description: |-
+                      The YAML or JSON content for this configuration. Use file() to load content from a file. Each change to this field creates a new immutable version on the API; the resource ID remains constant.
+                      The configuration content (YAML or JSON). Use file() to load from a file. Each change to this field creates a new immutable version on the API.
+                    type: string
+                  configurationType:
+                    description: |-
+                      The configuration type. Currently only AgentConfig is a supported value, and it is the default — a fleet configuration can no longer be created with a null configuration type through this argument. Use legacy_config = true instead to create a legacy configuration. Mutually exclusive with legacy_config. This is an interim restriction pending further product guidance and may change. Cannot be changed after creation.
+                      The configuration type. Currently only "AgentConfig" is supported, and it is the default - a fleet configuration can no longer be created with a null configuration type through this field. Use legacy_config = true instead to create a legacy configuration. This is an interim restriction pending further product guidance and may change. Cannot be changed after creation.
+                    type: string
+                  legacyConfig:
+                    description: |-
+                      Set to true to create a legacy configuration with no configuration type (null), instead of the "AgentConfig" default. Mutually exclusive with configuration_type. Cannot be changed after creation.
+                      Set to true to create a legacy configuration with no configuration type (null), instead of the default "AgentConfig". Mutually exclusive with configuration_type. Cannot be changed after creation.
+                    type: boolean
+                  managedEntityType:
+                    description: |-
+                      The type of entities this configuration manages. Valid values: HOST, KUBERNETESCLUSTER. Cannot be changed after creation.
+                      The type of entities this configuration manages. Allowed values: HOST, KUBERNETESCLUSTER.
+                    type: string
+                  name:
+                    description: |-
+                      The name of the configuration. Changing this forces resource recreation — the API does not support renaming a configuration in place.
+                      The name of the configuration. Changing this forces resource recreation because the API does not support renaming.
+                    type: string
+                  operatingSystem:
+                    description: |-
+                      The operating system this configuration targets. Valid values: LINUX, WINDOWS. Applicable to HOST configurations only — must not be set when managed_entity_type is KUBERNETESCLUSTER. Cannot be changed after creation.
+                      The operating system this configuration targets. Required for HOST configurations. Allowed values: LINUX, WINDOWS. Must not be set for KUBERNETESCLUSTER configurations.
+                    type: string
+                  organizationId:
+                    description: |-
+                      The organization ID. Auto-fetched from the account when not provided. Cannot be changed after creation.
+                      The organization ID. Auto-fetched from the account if not provided.
+                    type: string
+                type: object
+              initProvider:
+                description: |-
+                  THIS IS A BETA FIELD. It will be honored
+                  unless the Management Policies feature flag is disabled.
+                  InitProvider holds the same fields as ForProvider, with the exception
+                  of Identifier and other resource reference fields. The fields that are
+                  in InitProvider are merged into ForProvider when the resource is created.
+                  The same fields are also added to the terraform ignore_changes hook, to
+                  avoid updating them after creation. This is useful for fields that are
+                  required on creation, but we do not desire to update them after creation,
+                  for example because of an external controller is managing them, like an
+                  autoscaler.
+                properties:
+                  agentType:
+                    description: |-
+                      The type of agent this configuration is for. Valid values: NRInfra, NRDOT, FluentBit, NRPrometheusAgent. Cannot be changed after creation.
+                      The type of agent this configuration is for. Allowed values: NRInfra, NRDOT, FluentBit, NRPrometheusAgent.
+                    type: string
+                  configurationContent:
+                    description: |-
+                      The YAML or JSON content for this configuration. Use file() to load content from a file. Each change to this field creates a new immutable version on the API; the resource ID remains constant.
+                      The configuration content (YAML or JSON). Use file() to load from a file. Each change to this field creates a new immutable version on the API.
+                    type: string
+                  configurationType:
+                    description: |-
+                      The configuration type. Currently only AgentConfig is a supported value, and it is the default — a fleet configuration can no longer be created with a null configuration type through this argument. Use legacy_config = true instead to create a legacy configuration. Mutually exclusive with legacy_config. This is an interim restriction pending further product guidance and may change. Cannot be changed after creation.
+                      The configuration type. Currently only "AgentConfig" is supported, and it is the default - a fleet configuration can no longer be created with a null configuration type through this field. Use legacy_config = true instead to create a legacy configuration. This is an interim restriction pending further product guidance and may change. Cannot be changed after creation.
+                    type: string
+                  legacyConfig:
+                    description: |-
+                      Set to true to create a legacy configuration with no configuration type (null), instead of the "AgentConfig" default. Mutually exclusive with configuration_type. Cannot be changed after creation.
+                      Set to true to create a legacy configuration with no configuration type (null), instead of the default "AgentConfig". Mutually exclusive with configuration_type. Cannot be changed after creation.
+                    type: boolean
+                  managedEntityType:
+                    description: |-
+                      The type of entities this configuration manages. Valid values: HOST, KUBERNETESCLUSTER. Cannot be changed after creation.
+                      The type of entities this configuration manages. Allowed values: HOST, KUBERNETESCLUSTER.
+                    type: string
+                  name:
+                    description: |-
+                      The name of the configuration. Changing this forces resource recreation — the API does not support renaming a configuration in place.
+                      The name of the configuration. Changing this forces resource recreation because the API does not support renaming.
+                    type: string
+                  operatingSystem:
+                    description: |-
+                      The operating system this configuration targets. Valid values: LINUX, WINDOWS. Applicable to HOST configurations only — must not be set when managed_entity_type is KUBERNETESCLUSTER. Cannot be changed after creation.
+                      The operating system this configuration targets. Required for HOST configurations. Allowed values: LINUX, WINDOWS. Must not be set for KUBERNETESCLUSTER configurations.
+                    type: string
+                  organizationId:
+                    description: |-
+                      The organization ID. Auto-fetched from the account when not provided. Cannot be changed after creation.
+                      The organization ID. Auto-fetched from the account if not provided.
+                    type: string
+                type: object
+              managementPolicies:
+                default:
+                - '*'
+                description: |-
+                  THIS IS A BETA FIELD. It is on by default but can be opted out
+                  through a Crossplane feature flag.
+                  ManagementPolicies specify the array of actions Crossplane is allowed to
+                  take on the managed and external resources.
+                  This field is planned to replace the DeletionPolicy field in a future
+                  release. Currently, both could be set independently and non-default
+                  values would be honored if the feature flag is enabled. If both are
+                  custom, the DeletionPolicy field will be ignored.
+                  See the design doc for more information: https://github.com/crossplane/crossplane/blob/499895a25d1a1a0ba1604944ef98ac7a1a71f197/design/design-doc-observe-only-resources.md?plain=1#L223
+                  and this one: https://github.com/crossplane/crossplane/blob/444267e84783136daa93568b364a5f01228cacbe/design/one-pager-ignore-changes.md
+                items:
+                  description: |-
+                    A ManagementAction represents an action that the Crossplane controllers
+                    can take on an external resource.
+                  enum:
+                  - Observe
+                  - Create
+                  - Update
+                  - Delete
+                  - LateInitialize
+                  - '*'
+                  type: string
+                type: array
+              providerConfigRef:
+                default:
+                  name: default
+                description: |-
+                  ProviderConfigReference specifies how the provider that will be used to
+                  create, observe, update, and delete this managed resource should be
+                  configured.
+                properties:
+                  name:
+                    description: Name of the referenced object.
+                    type: string
+                  policy:
+                    description: Policies for referencing.
+                    properties:
+                      resolution:
+                        default: Required
+                        description: |-
+                          Resolution specifies whether resolution of this reference is required.
+                          The default is 'Required', which means the reconcile will fail if the
+                          reference cannot be resolved. 'Optional' means this reference will be
+                          a no-op if it cannot be resolved.
+                        enum:
+                        - Required
+                        - Optional
+                        type: string
+                      resolve:
+                        description: |-
+                          Resolve specifies when this reference should be resolved. The default
+                          is 'IfNotPresent', which will attempt to resolve the reference only when
+                          the corresponding field is not present. Use 'Always' to resolve the
+                          reference on every reconcile.
+                        enum:
+                        - Always
+                        - IfNotPresent
+                        type: string
+                    type: object
+                required:
+                - name
+                type: object
+              writeConnectionSecretToRef:
+                description: |-
+                  WriteConnectionSecretToReference specifies the namespace and name of a
+                  Secret to which any connection details for this managed resource should
+                  be written. Connection details frequently include the endpoint, username,
+                  and password required to connect to the managed resource.
+                properties:
+                  name:
+                    description: Name of the secret.
+                    type: string
+                  namespace:
+                    description: Namespace of the secret.
+                    type: string
+                required:
+                - name
+                - namespace
+                type: object
+            required:
+            - forProvider
+            type: object
+            x-kubernetes-validations:
+            - message: spec.forProvider.agentType is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.agentType)
+                || (has(self.initProvider) && has(self.initProvider.agentType))'
+            - message: spec.forProvider.configurationContent is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.configurationContent)
+                || (has(self.initProvider) && has(self.initProvider.configurationContent))'
+            - message: spec.forProvider.managedEntityType is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.managedEntityType)
+                || (has(self.initProvider) && has(self.initProvider.managedEntityType))'
+            - message: spec.forProvider.name is a required parameter
+              rule: '!(''*'' in self.managementPolicies || ''Create'' in self.managementPolicies
+                || ''Update'' in self.managementPolicies) || has(self.forProvider.name)
+                || (has(self.initProvider) && has(self.initProvider.name))'
+          status:
+            description: ConfigurationStatus defines the observed state of Configuration.
+            properties:
+              atProvider:
+                properties:
+                  agentType:
+                    description: |-
+                      The type of agent this configuration is for. Valid values: NRInfra, NRDOT, FluentBit, NRPrometheusAgent. Cannot be changed after creation.
+                      The type of agent this configuration is for. Allowed values: NRInfra, NRDOT, FluentBit, NRPrometheusAgent.
+                    type: string
+                  configurationContent:
+                    description: |-
+                      The YAML or JSON content for this configuration. Use file() to load content from a file. Each change to this field creates a new immutable version on the API; the resource ID remains constant.
+                      The configuration content (YAML or JSON). Use file() to load from a file. Each change to this field creates a new immutable version on the API.
+                    type: string
+                  configurationId:
+                    description: |-
+                      The entity GUID of the configuration.
+                      The configuration entity GUID.
+                    type: string
+                  configurationType:
+                    description: |-
+                      The configuration type. Currently only AgentConfig is a supported value, and it is the default — a fleet configuration can no longer be created with a null configuration type through this argument. Use legacy_config = true instead to create a legacy configuration. Mutually exclusive with legacy_config. This is an interim restriction pending further product guidance and may change. Cannot be changed after creation.
+                      The configuration type. Currently only "AgentConfig" is supported, and it is the default - a fleet configuration can no longer be created with a null configuration type through this field. Use legacy_config = true instead to create a legacy configuration. This is an interim restriction pending further product guidance and may change. Cannot be changed after creation.
+                    type: string
+                  id:
+                    description: The entity GUID of the configuration (same as configuration_id).
+                    type: string
+                  latestVersionEntityId:
+                    description: |-
+                      The entity GUID of the highest-numbered version.
+                      Entity GUID of the highest-numbered version.
+                    type: string
+                  latestVersionNumber:
+                    description: |-
+                      The highest version number across all versions created so far.
+                      The highest version number across all versions.
+                    type: number
+                  legacyConfig:
+                    description: |-
+                      Set to true to create a legacy configuration with no configuration type (null), instead of the "AgentConfig" default. Mutually exclusive with configuration_type. Cannot be changed after creation.
+                      Set to true to create a legacy configuration with no configuration type (null), instead of the default "AgentConfig". Mutually exclusive with configuration_type. Cannot be changed after creation.
+                    type: boolean
+                  managedEntityType:
+                    description: |-
+                      The type of entities this configuration manages. Valid values: HOST, KUBERNETESCLUSTER. Cannot be changed after creation.
+                      The type of entities this configuration manages. Allowed values: HOST, KUBERNETESCLUSTER.
+                    type: string
+                  name:
+                    description: |-
+                      The name of the configuration. Changing this forces resource recreation — the API does not support renaming a configuration in place.
+                      The name of the configuration. Changing this forces resource recreation because the API does not support renaming.
+                    type: string
+                  operatingSystem:
+                    description: |-
+                      The operating system this configuration targets. Valid values: LINUX, WINDOWS. Applicable to HOST configurations only — must not be set when managed_entity_type is KUBERNETESCLUSTER. Cannot be changed after creation.
+                      The operating system this configuration targets. Required for HOST configurations. Allowed values: LINUX, WINDOWS. Must not be set for KUBERNETESCLUSTER configurations.
+                    type: string
+                  organizationId:
+                    description: |-
+                      The organization ID. Auto-fetched from the account when not provided. Cannot be changed after creation.
+                      The organization ID. Auto-fetched from the account if not provided.
+                    type: string
+                  totalVersions:
+                    description: |-
+                      Total number of versions currently in the configuration.
+                      Total number of versions in this configuration.
+                    type: number
+                  versionEntityIds:
+                    description: |-
+                      A list of entity GUIDs for all versions, sorted oldest-first. Use with the newrelic_fleet_configuration data source to retrieve the content of a specific historical version.
+                      Entity GUIDs of all versions, sorted oldest first. Use with the newrelic_fleet_configuration data source to access a specific historical version.
+                    items:
+                      type: string
+                    type: array
+                type: object
+              conditions:
+                description: Conditions of the resource.
+                items:
+                  description: A Condition that may apply to a resource.
+                  properties:
+                    lastTransitionTime:
+                      description: |-
+                        LastTransitionTime is the last time this condition transitioned from one
+                        status to another.
+                      format: date-time
+                      type: string
+                    message:
+                      description: |-
+                        A Message containing details about this condition's last transition from
+                        one status to another, if any.
+                      type: string
+                    observedGeneration:
+                      description: |-
+                        ObservedGeneration represents the .metadata.generation that the condition was set based upon.
+                        For instance, if .metadata.generation is currently 12, but the .status.conditions[x].observedGeneration is 9, the condition is out of date
+                        with respect to the current state of the instance.
+                      format: int64
+                      type: integer
+                    reason:
+                      description: A Reason for this condition's last transition from
+                        one status to another.
+                      type: string
+                    status:
+                      description: Status of this condition; is it currently True,
+                        False, or Unknown?
+                      type: string
+                    type:
+                      description: |-
+                        Type of this condition. At most one of each condition type may apply to
+                        a resource at any point in time.
+                      type: string
+                  required:
+                  - lastTransitionTime
+                  - reason
+                  - status
+                  - type
+                  type: object
+                type: array
+                x-kubernetes-list-map-keys:
+                - type
+                x-kubernetes-list-type: map
+              lastHandledReconcileAt:
+                description: |-
+                  LastHandledReconcileAt holds the value of the most recent
+                  reconcile-requested-at annotation token that the controller has
+                  processed. Users can compare this to the annotation to determine
+                  whether a reconcile request has been handled.
+                type: string
+              observedGeneration:
+                description: |-
+                  ObservedGeneration is the latest metadata.generation
+                  which resulted in either a ready state, or stalled due to error
+                  it can not recover from without human intervention.
+                format: int64
+                type: integer
+            type: object
+        required:
+        - spec
+        type: object
+    served: true
+    storage: true
+    subresources:
+      status: {}

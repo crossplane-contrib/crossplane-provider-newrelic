@@ -1,0 +1,13 @@
+apiVersion: metric.newrelic.upbound.io/v1alpha1
+kind: PruningRule
+metadata:
+  annotations:
+    meta.upbound.io/example-id: metric/v1alpha1/pruningrule
+  labels:
+    testing.upbound.io/example-name: example
+  name: example
+spec:
+  forProvider:
+    description: Remove collector.name attribute from http.server.duration to reduce
+      cardinality
+    nrql: SELECT collector.name FROM Metric WHERE metricName = 'http.server.duration'
